@@ -5,6 +5,7 @@ import rehypePrism from "rehype-prism-plus/common";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { ScrollRegion } from "@/components/ScrollRegion";
 import { MermaidBlock } from "@/components/MermaidBlock";
 import { CopyableCode } from "@/components/CopyableCode";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -22,13 +23,26 @@ function nodeText(node: ReactNode): string {
   return "";
 }
 
-export function MarkdownContent({ source }: { source: string }) {
+export function MarkdownContent({ source, idPrefix = "" }: { source: string; idPrefix?: string }) {
   const nextHeadingId = createHeadingIdFactory();
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[rehypeSanitize, rehypeKatex, [rehypePrism, { ignoreMissing: true }]]}
       components={{
+        table({ children }) {
+          return <ScrollRegion label="表格" className="table-scroll"><table>{children}</table></ScrollRegion>;
+        },
+        span({ node, children, ...props }) {
+          const element = <span {...props}>{children}</span>;
+          const display = props.className === "katex-display";
+          if (!node || (!display && props.className !== "katex")) return element;
+          return (
+            <ScrollRegion as="span" label="公式" className={display ? "math-scroll display" : "math-scroll"}>
+              {element}
+            </ScrollRegion>
+          );
+        },
         pre({ children }) {
           const child = isValidElement(children)
             ? children as ReactElement<{ className?: string; children?: ReactNode }>
@@ -48,13 +62,13 @@ export function MarkdownContent({ source }: { source: string }) {
             : null;
         },
         h1({ children }) {
-          return <h2 id={nextHeadingId(nodeText(children))}>{children}</h2>;
+          return <h2 id={idPrefix + nextHeadingId(nodeText(children))}>{children}</h2>;
         },
         h2({ children }) {
-          return <h2 id={nextHeadingId(nodeText(children))}>{children}</h2>;
+          return <h2 id={idPrefix + nextHeadingId(nodeText(children))}>{children}</h2>;
         },
         h3({ children }) {
-          return <h3 id={nextHeadingId(nodeText(children))}>{children}</h3>;
+          return <h3 id={idPrefix + nextHeadingId(nodeText(children))}>{children}</h3>;
         },
       }}
     >

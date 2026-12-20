@@ -111,6 +111,10 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [backups, setBackups] = useState<BackupRecord[]>([]);
   const [settings, setSettings] = useState("{}");
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [restoring, setRestoring] = useState<string | null>(null);
 
@@ -129,6 +133,7 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
 
   const setSettingValue = (key: string, value: string | string[]) => {
     try {
+      setMessage("");
       setSettings(JSON.stringify({ ...JSON.parse(settings), [key]: value }, null, 2));
     } catch {
       onError("请先修复高级设置中的 JSON 格式。");
@@ -138,6 +143,7 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
   const applyOperations = useCallback((
     [analyticsData, logItems, backupItems, settingValues]:
     Awaited<ReturnType<typeof fetchOperations>>,
+    initial = false,
   ) => {
     setAnalytics({
       views: analyticsData.views ?? 0,
@@ -150,25 +156,32 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
     });
     setLogs(logItems);
     setBackups(backupItems);
-    setSettings(JSON.stringify(settingValues, null, 2));
+    if (initial) setSettings(JSON.stringify(settingValues, null, 2));
+    setState("ready");
   }, []);
 
   const load = useCallback(async () => {
     try {
-      applyOperations(await fetchOperations(dateFrom, dateTo));
+      setRefreshing(true);
+      onError("");
+      applyOperations(await fetchOperations(dateFrom, dateTo), state !== "ready");
     } catch (caught) {
       onError((caught as Error).message);
+    } finally {
+      setRefreshing(false);
     }
-  }, [applyOperations, dateFrom, dateTo, onError]);
+  }, [applyOperations, dateFrom, dateTo, onError, state]);
 
   useEffect(() => {
     let active = true;
     fetchOperations()
       .then((values) => {
-        if (active) applyOperations(values);
+        if (active) applyOperations(values, true);
       })
       .catch((caught) => {
-        if (active) onError((caught as Error).message);
+        if (!active) return;
+        setState("error");
+        onError((caught as Error).message);
       });
     return () => {
       active = false;
@@ -176,6 +189,9 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
   }, [applyOperations, onError]);
 
   const saveSettings = async () => {
+    setSaving(true);
+    setMessage("");
+    onError("");
     try {
       const values = JSON.parse(settings);
       await adminRequest(
@@ -183,6 +199,7 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
         { method: "PATCH", body: JSON.stringify({ values }) },
         csrf,
       );
+      setMessage("网站设置已保存。");
       await load();
     } catch (caught) {
       onError(
@@ -190,6 +207,8 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
           ? "设置 JSON 格式无效。"
           : (caught as Error).message,
       );
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -226,7 +245,6 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
         csrf,
       );
       await load();
-      onError("");
     } catch (caught) {
       onError((caught as Error).message);
     } finally {
@@ -234,6 +252,11 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
     }
   };
 
+  if (state === "loading") return <p role="status">正在加载设置…</p>;
+  if (state === "error") {
+    return <button className="button secondary" disabled={refreshing} onClick={load}>重新加载设置</button>;
+  }
+  const pending = saving || refreshing || busy || Boolean(restoring);
   return (
     <div className="operations-stack">
       <div className="admin-stats">
@@ -242,15 +265,15 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
         <div><span>操作记录</span><strong>{logs.length}</strong></div>
       </div>
       <section className="admin-editor analytics-panel">
-        <div className="admin-list-head"><div><h3>访问趋势</h3><p>{analytics.date_from} — {analytics.date_to}</p></div><div className="analytics-range"><label>开始<input type="date" value={dateFrom} onChange={(event) => setDateFrom(event.target.value)} /></label><label>结束<input type="date" value={dateTo} onChange={(event) => setDateTo(event.target.value)} /></label><button onClick={load}>应用范围</button></div></div>
+        <div className="admin-list-head"><div><h3>访问趋势</h3><p>{analytics.date_from} — {analytics.date_to}</p></div><div className="analytics-range"><label>开始<input type="date" value={dateFrom} onChange={(event) => setDateFrom(event.target.value)} /></label><label>结束<input type="date" value={dateTo} onChange={(event) => setDateTo(event.target.value)} /></label><button disabled={pending} onClick={load}>应用范围</button></div></div>
         <p>{analytics.retention_note}</p>
         <div className="analytics-columns">
           <div><h4>每日趋势</h4>{analytics.daily.length ? analytics.daily.map((item) => <div className="analytics-row" key={item.date}><span>{item.date}</span><b>{item.views} 次</b><small>{item.visitor_days} 访客日</small></div>) : <p>所选范围暂无访问记录。</p>}</div>
           <div><h4>热门页面</h4>{analytics.popular_pages.length ? analytics.popular_pages.map((item) => <div className="analytics-row" key={item.path}><span>{item.path}</span><b>{item.views} 次</b></div>) : <p>所选范围暂无页面排行。</p>}</div>
         </div>
       </section>
-      <section className="admin-editor">
-        <h3>网站与 SEO 设置</h3>
+      <fieldset className="admin-editor management-fields" disabled={saving}>
+        <legend>网站与 SEO 设置</legend>
         <p>这里的公开信息会直接用于网站页眉、页脚、联系入口和搜索引擎元数据。</p>
         <label>站点名称<input value={settingValue("public.site_name", "从头越.blog")} onChange={(change) => setSettingValue("public.site_name", change.target.value)} /></label>
         <label>作者名称<input value={settingValue("public.author_name", "从头越")} onChange={(change) => setSettingValue("public.author_name", change.target.value)} /></label>
@@ -262,21 +285,25 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
         <label>GitHub 网址<input type="url" placeholder="https://github.com/你的用户名" value={settingValue("public.github_url")} onChange={(change) => setSettingValue("public.github_url", change.target.value)} /></label>
         <details>
           <summary>高级 JSON 设置</summary>
-          <textarea rows={12} aria-label="高级 JSON 设置" value={settings} onChange={(change) => setSettings(change.target.value)} spellCheck={false} />
+          <textarea rows={12} aria-label="高级 JSON 设置" value={settings} onChange={(change) => { setMessage(""); setSettings(change.target.value); }} spellCheck={false} />
         </details>
-        <button className="button primary" onClick={saveSettings}>保存设置</button>
-      </section>
+        <button className="button primary" disabled={pending} onClick={saveSettings}>
+          {saving ? "保存中…" : "保存设置"}
+        </button>
+        <span role="status">{message}</span>
+      </fieldset>
       <section>
         <div className="admin-list-head">
           <h3>数据库备份</h3>
-          <button onClick={backup} disabled={busy}>{busy ? "备份中…" : "创建备份"}</button>
+          <button onClick={backup} disabled={pending}>{busy ? "备份中…" : "创建备份"}</button>
         </div>
         <div className="management-list">
+          {!backups.length ? <p>暂无备份记录。</p> : null}
           {backups.map((item) => (
             <div key={item.id}>
               <span><b>{item.status}</b><small>{item.storage_key ?? item.created_at}</small></span>
               {item.status === "completed" ? (
-                <button disabled={restoring === item.id} onClick={() => restore(item.id)}>
+                <button disabled={pending} onClick={() => restore(item.id)}>
                   {restoring === item.id ? "恢复中…" : "恢复"}
                 </button>
               ) : null}
@@ -287,6 +314,7 @@ export function OperationsManager({ csrf, onError }: ManagerProps) {
       <section>
         <h3>最近操作</h3>
         <div className="management-list">
+          {!logs.length ? <p>暂无操作记录。</p> : null}
           {logs.slice(0, 20).map((item) => (
             <div key={item.id}>
               <span><b>{item.action}</b><small>{item.created_at}</small></span>

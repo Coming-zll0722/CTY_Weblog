@@ -1,0 +1,2872 @@
+{
+  "build": "Vinext production, Chromium, isolated ASGI and temporary SQLite via stdio",
+  "timingNotes": "Five separate browser contexts per size. FCP/LCP in ms. Uncompressed response sizes through load + 550ms. Not field metrics.",
+  "performance": {
+    "before": [
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 1244,
+        "events": [
+          24,
+          16,
+          16,
+          16
+        ],
+        "element": "",
+        "fcp": 1244,
+        "requests": 25,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 132,
+        "events": [
+          24,
+          24,
+          24,
+          16
+        ],
+        "element": "",
+        "fcp": 132,
+        "requests": 25,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 124,
+        "events": [
+          24,
+          24,
+          24
+        ],
+        "element": "",
+        "fcp": 124,
+        "requests": 25,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 132,
+        "events": [
+          24,
+          24,
+          24,
+          16,
+          16
+        ],
+        "element": "",
+        "fcp": 132,
+        "requests": 25,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 120,
+        "events": [
+          24,
+          24,
+          24
+        ],
+        "element": "",
+        "fcp": 120,
+        "requests": 25,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 124,
+        "events": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "element": "",
+        "fcp": 124,
+        "requests": 22,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 116,
+        "events": [
+          16,
+          16,
+          16
+        ],
+        "element": "",
+        "fcp": 116,
+        "requests": 22,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 116,
+        "events": [
+          24,
+          24,
+          24
+        ],
+        "element": "",
+        "fcp": 116,
+        "requests": 22,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 124,
+        "events": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "element": "",
+        "fcp": 124,
+        "requests": 22,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 124,
+        "events": [
+          16,
+          16,
+          16
+        ],
+        "element": "",
+        "fcp": 124,
+        "requests": 22,
+        "bytes": {
+          "script": 302738,
+          "stylesheet": 107446,
+          "image": 1403,
+          "document": 41282
+        },
+        "medianFrameMs": 17
+      }
+    ],
+    "after": [
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 1256,
+        "events": [
+          24,
+          24,
+          24,
+          16,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 1240,
+        "requests": 30,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 109905,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 152,
+        "events": [
+          24,
+          24,
+          24
+        ],
+        "element": "cty-hero",
+        "fcp": 136,
+        "requests": 30,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 109905,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 160,
+        "events": [
+          24,
+          24,
+          24,
+          16,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 144,
+        "requests": 30,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 109905,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 152,
+        "events": [
+          24,
+          24,
+          24,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 136,
+        "requests": 30,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 109905,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 1440,
+        "cls": 0,
+        "lcp": 168,
+        "events": [
+          24,
+          24,
+          24,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 152,
+        "requests": 30,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 109905,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 132,
+        "events": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 116,
+        "requests": 26,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 54527,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 148,
+        "events": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 132,
+        "requests": 26,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 54527,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 144,
+        "events": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 128,
+        "requests": 26,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 54527,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 148,
+        "events": [
+          24,
+          24,
+          24,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 132,
+        "requests": 26,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 54527,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcp": 160,
+        "events": [
+          16,
+          16,
+          16
+        ],
+        "element": "cty-hero",
+        "fcp": 144,
+        "requests": 26,
+        "bytes": {
+          "script": 307146,
+          "stylesheet": 97472,
+          "image": 54527,
+          "document": 57846
+        },
+        "medianFrameMs": 17
+      }
+    ]
+  },
+  "regression": [
+    {
+      "id": "light-390.png",
+      "changed": 0,
+      "total": 329160,
+      "ratio": 0
+    },
+    {
+      "id": "dark-390.png",
+      "changed": 0,
+      "total": 329160,
+      "ratio": 0
+    },
+    {
+      "id": "light-1440.png",
+      "changed": 0,
+      "total": 1296000,
+      "ratio": 0
+    },
+    {
+      "id": "dark-1440.png",
+      "changed": 0,
+      "total": 1296000,
+      "ratio": 0
+    }
+  ],
+  "viewport": [
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 442.109375,
+      "title": 84,
+      "first": 605.484375,
+      "project": 779.609375,
+      "logo": 21.453125,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 506.96875,
+      "title": 132.46875,
+      "first": 701.21875,
+      "project": 665.5,
+      "logo": 140,
+      "nav": 422.421875,
+      "profile": 28.515625
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 436.625,
+      "title": 79,
+      "first": 625.6875,
+      "project": 825.5,
+      "logo": 20,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 457.453125,
+      "title": 84,
+      "first": 620.828125,
+      "project": 794.953125,
+      "logo": 20.625,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 466.859375,
+      "title": 84,
+      "first": 630.234375,
+      "project": 804.359375,
+      "logo": 23.65625,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 617.359375,
+      "project": 849,
+      "logo": 42.25,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 820,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 620.75,
+      "project": 830.171875,
+      "logo": 45.109375,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 56.328125,
+      "nav": 366.25,
+      "profile": 28.515625
+    },
+    {
+      "width": 1280,
+      "height": 630,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 465.59375,
+      "title": 117.75,
+      "first": 655.046875,
+      "project": 619.328125,
+      "logo": 70.40625,
+      "nav": 400.78125,
+      "profile": 28.515625
+    },
+    {
+      "width": 1536,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 532.234375,
+      "title": 141.296875,
+      "first": 729.375,
+      "project": 693.65625,
+      "logo": 188,
+      "nav": 435.390625,
+      "profile": 28.515625
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 615.546875,
+      "title": 176.625,
+      "first": 820.609375,
+      "project": 784.890625,
+      "logo": 380,
+      "nav": 448.046875,
+      "profile": 28.515625
+    },
+    {
+      "width": 2560,
+      "height": 1200,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 683.171875,
+      "title": 200,
+      "first": 888.234375,
+      "project": 852.515625,
+      "logo": 700,
+      "nav": 448.046875,
+      "profile": 28.515625
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 620.75,
+      "project": 830.171875,
+      "logo": 46.421875,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 3440,
+      "height": 1200,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 894.390625,
+      "title": 305.609375,
+      "first": 1099.453125,
+      "project": 1063.734375,
+      "logo": 1140,
+      "nav": 448.046875,
+      "profile": 28.515625
+    },
+    {
+      "width": 365,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 438.0625,
+      "title": 79,
+      "first": 601.4375,
+      "project": 775.5625,
+      "logo": 20.078125,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 366,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 456.140625,
+      "title": 84,
+      "first": 619.515625,
+      "project": 793.640625,
+      "logo": 20.140625,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 520,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 505.234375,
+      "title": 84,
+      "first": 668.609375,
+      "project": 842.734375,
+      "logo": 28.609375,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 521,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 505.234375,
+      "title": 84,
+      "first": 668.609375,
+      "project": 842.734375,
+      "logo": 28.65625,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 700,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 505.234375,
+      "title": 84,
+      "first": 642.921875,
+      "project": 842.921875,
+      "logo": 38.5,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 701,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 646.390625,
+      "project": 878.03125,
+      "logo": 38.5625,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 900,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 620.75,
+      "project": 830.171875,
+      "logo": 49.5,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 901,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 49.5625,
+      "nav": 0,
+      "profile": 28.515625
+    },
+    {
+      "width": 959,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 52.75,
+      "nav": 0,
+      "profile": 28.515625
+    },
+    {
+      "width": 960,
+      "height": 844,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 52.8125,
+      "nav": 357.578125,
+      "profile": 28.515625
+    },
+    {
+      "width": 1100,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 60.5,
+      "nav": 376.484375,
+      "profile": 28.515625
+    },
+    {
+      "width": 1101,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 438.421875,
+      "title": 110,
+      "first": 625.484375,
+      "project": 620.484375,
+      "logo": 60.5625,
+      "nav": 376.640625,
+      "profile": 28.515625
+    },
+    {
+      "width": 1279,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 465.34375,
+      "title": 117.65625,
+      "first": 654.765625,
+      "project": 619.046875,
+      "logo": 70.359375,
+      "nav": 400.703125,
+      "profile": 28.515625
+    },
+    {
+      "width": 1537,
+      "height": 900,
+      "theme": "light",
+      "overflow": 0,
+      "hero": 532.484375,
+      "title": 141.390625,
+      "first": 729.65625,
+      "project": 693.9375,
+      "logo": 188.5,
+      "nav": 435.46875,
+      "profile": 28.515625
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 442.109375,
+      "title": 84,
+      "first": 605.484375,
+      "project": 779.609375,
+      "logo": 21.453125,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 506.96875,
+      "title": 132.46875,
+      "first": 701.21875,
+      "project": 665.5,
+      "logo": 140,
+      "nav": 422.421875,
+      "profile": 28.515625
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 436.625,
+      "title": 79,
+      "first": 625.6875,
+      "project": 825.5,
+      "logo": 20,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 457.453125,
+      "title": 84,
+      "first": 620.828125,
+      "project": 794.953125,
+      "logo": 20.625,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 466.859375,
+      "title": 84,
+      "first": 630.234375,
+      "project": 804.359375,
+      "logo": 23.65625,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 617.359375,
+      "project": 849,
+      "logo": 42.25,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 820,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 620.75,
+      "project": 830.171875,
+      "logo": 45.109375,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 56.328125,
+      "nav": 366.25,
+      "profile": 28.515625
+    },
+    {
+      "width": 1280,
+      "height": 630,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 465.59375,
+      "title": 117.75,
+      "first": 655.046875,
+      "project": 619.328125,
+      "logo": 70.40625,
+      "nav": 400.78125,
+      "profile": 28.515625
+    },
+    {
+      "width": 1536,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 532.234375,
+      "title": 141.296875,
+      "first": 729.375,
+      "project": 693.65625,
+      "logo": 188,
+      "nav": 435.390625,
+      "profile": 28.515625
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 615.546875,
+      "title": 176.625,
+      "first": 820.609375,
+      "project": 784.890625,
+      "logo": 380,
+      "nav": 448.046875,
+      "profile": 28.515625
+    },
+    {
+      "width": 2560,
+      "height": 1200,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 683.171875,
+      "title": 200,
+      "first": 888.234375,
+      "project": 852.515625,
+      "logo": 700,
+      "nav": 448.046875,
+      "profile": 28.515625
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 620.75,
+      "project": 830.171875,
+      "logo": 46.421875,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 3440,
+      "height": 1200,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 894.390625,
+      "title": 305.609375,
+      "first": 1099.453125,
+      "project": 1063.734375,
+      "logo": 1140,
+      "nav": 448.046875,
+      "profile": 28.515625
+    },
+    {
+      "width": 365,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 438.0625,
+      "title": 79,
+      "first": 601.4375,
+      "project": 775.5625,
+      "logo": 20.078125,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 366,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 456.140625,
+      "title": 84,
+      "first": 619.515625,
+      "project": 793.640625,
+      "logo": 20.140625,
+      "nav": 0,
+      "profile": 49.25
+    },
+    {
+      "width": 520,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 505.234375,
+      "title": 84,
+      "first": 668.609375,
+      "project": 842.734375,
+      "logo": 28.609375,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 521,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 505.234375,
+      "title": 84,
+      "first": 668.609375,
+      "project": 842.734375,
+      "logo": 28.65625,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 700,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 505.234375,
+      "title": 84,
+      "first": 642.921875,
+      "project": 842.921875,
+      "logo": 38.5,
+      "nav": 0,
+      "profile": 24.625
+    },
+    {
+      "width": 701,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 646.390625,
+      "project": 878.03125,
+      "logo": 38.5625,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 900,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 459.328125,
+      "title": 99,
+      "first": 620.75,
+      "project": 830.171875,
+      "logo": 49.5,
+      "nav": 0,
+      "profile": 26.296875
+    },
+    {
+      "width": 901,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 49.5625,
+      "nav": 0,
+      "profile": 28.515625
+    },
+    {
+      "width": 959,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 52.75,
+      "nav": 0,
+      "profile": 28.515625
+    },
+    {
+      "width": 960,
+      "height": 844,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 52.8125,
+      "nav": 357.578125,
+      "profile": 28.515625
+    },
+    {
+      "width": 1100,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 437.546875,
+      "title": 109,
+      "first": 624.609375,
+      "project": 617.609375,
+      "logo": 60.5,
+      "nav": 376.484375,
+      "profile": 28.515625
+    },
+    {
+      "width": 1101,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 438.421875,
+      "title": 110,
+      "first": 625.484375,
+      "project": 620.484375,
+      "logo": 60.5625,
+      "nav": 376.640625,
+      "profile": 28.515625
+    },
+    {
+      "width": 1279,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 465.34375,
+      "title": 117.65625,
+      "first": 654.765625,
+      "project": 619.046875,
+      "logo": 70.359375,
+      "nav": 400.703125,
+      "profile": 28.515625
+    },
+    {
+      "width": 1537,
+      "height": 900,
+      "theme": "dark",
+      "overflow": 0,
+      "hero": 532.484375,
+      "title": 141.390625,
+      "first": 729.65625,
+      "project": 693.9375,
+      "logo": 188.5,
+      "nav": 435.46875,
+      "profile": 28.515625
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/articles",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/articles/tcp-message-boundaries",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/categories",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/categories/communication-networks",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/tags",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/tags/tcp",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/projects",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/projects/protocol-test-platform",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/stack",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/timeline",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/about",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/search?q=TCP",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/admin",
+      "theme": "light",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/missing-cty-test",
+      "theme": "light",
+      "code": 404,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/articles",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/articles/tcp-message-boundaries",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/categories",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/categories/communication-networks",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/tags",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/tags/tcp",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/projects",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/projects/protocol-test-platform",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/stack",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/timeline",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/about",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/contact",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/search?q=TCP",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/admin",
+      "theme": "dark",
+      "code": 200,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "/missing-cty-test",
+      "theme": "dark",
+      "code": 404,
+      "maxOverflow": 0,
+      "axe": [
+        [
+          390,
+          0
+        ],
+        [
+          1440,
+          0
+        ]
+      ]
+    }
+  ],
+  "admin": [
+    {
+      "theme": "light",
+      "tab": "概览",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "文章",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "项目",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "分类与标签",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "时间线与链接",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "媒体",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "账号安全",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "light",
+      "tab": "设置与运维",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "概览",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "文章",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "项目",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "分类与标签",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "时间线与链接",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "媒体",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "账号安全",
+      "maxOverflow": 0,
+      "axe390": []
+    },
+    {
+      "theme": "dark",
+      "tab": "设置与运维",
+      "maxOverflow": 0,
+      "axe390": []
+    }
+  ],
+  "variants": [
+    {
+      "mode": "empty",
+      "width": 320,
+      "overflow": 0,
+      "states": [
+        "文章正在整理，发布后会在这里显示。",
+        "项目正在整理，公开案例发布后会出现在这里。"
+      ],
+      "stories": 0,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "empty",
+      "width": 390,
+      "overflow": 0,
+      "states": [
+        "文章正在整理，发布后会在这里显示。",
+        "项目正在整理，公开案例发布后会出现在这里。"
+      ],
+      "stories": 0,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "empty",
+      "width": 768,
+      "overflow": 0,
+      "states": [
+        "文章正在整理，发布后会在这里显示。",
+        "项目正在整理，公开案例发布后会出现在这里。"
+      ],
+      "stories": 0,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "empty",
+      "width": 1024,
+      "overflow": 0,
+      "states": [
+        "文章正在整理，发布后会在这里显示。",
+        "项目正在整理，公开案例发布后会出现在这里。"
+      ],
+      "stories": 0,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "empty",
+      "width": 1440,
+      "overflow": 0,
+      "states": [
+        "文章正在整理，发布后会在这里显示。",
+        "项目正在整理，公开案例发布后会出现在这里。"
+      ],
+      "stories": 0,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "outage",
+      "width": 320,
+      "overflow": 0,
+      "states": [
+        "文章暂时无法加载。重试"
+      ],
+      "stories": 0,
+      "projects": 3,
+      "broken": 0
+    },
+    {
+      "mode": "outage",
+      "width": 390,
+      "overflow": 0,
+      "states": [
+        "文章暂时无法加载。重试"
+      ],
+      "stories": 0,
+      "projects": 3,
+      "broken": 0
+    },
+    {
+      "mode": "outage",
+      "width": 768,
+      "overflow": 0,
+      "states": [
+        "文章暂时无法加载。重试"
+      ],
+      "stories": 0,
+      "projects": 3,
+      "broken": 0
+    },
+    {
+      "mode": "outage",
+      "width": 1024,
+      "overflow": 0,
+      "states": [
+        "文章暂时无法加载。重试"
+      ],
+      "stories": 0,
+      "projects": 3,
+      "broken": 0
+    },
+    {
+      "mode": "outage",
+      "width": 1440,
+      "overflow": 0,
+      "states": [
+        "文章暂时无法加载。重试"
+      ],
+      "stories": 0,
+      "projects": 3,
+      "broken": 0
+    },
+    {
+      "mode": "one",
+      "width": 320,
+      "overflow": 0,
+      "states": [
+        "项目暂时无法加载。重试"
+      ],
+      "stories": 1,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "one",
+      "width": 390,
+      "overflow": 0,
+      "states": [
+        "项目暂时无法加载。重试"
+      ],
+      "stories": 1,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "one",
+      "width": 768,
+      "overflow": 0,
+      "states": [
+        "项目暂时无法加载。重试"
+      ],
+      "stories": 1,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "one",
+      "width": 1024,
+      "overflow": 0,
+      "states": [
+        "项目暂时无法加载。重试"
+      ],
+      "stories": 1,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "one",
+      "width": 1440,
+      "overflow": 0,
+      "states": [
+        "项目暂时无法加载。重试"
+      ],
+      "stories": 1,
+      "projects": 0,
+      "broken": 0
+    },
+    {
+      "mode": "stress",
+      "width": 320,
+      "overflow": 0,
+      "states": [],
+      "stories": 2,
+      "projects": 2,
+      "broken": 0
+    },
+    {
+      "mode": "stress",
+      "width": 390,
+      "overflow": 0,
+      "states": [],
+      "stories": 2,
+      "projects": 2,
+      "broken": 0
+    },
+    {
+      "mode": "stress",
+      "width": 768,
+      "overflow": 0,
+      "states": [],
+      "stories": 2,
+      "projects": 2,
+      "broken": 0
+    },
+    {
+      "mode": "stress",
+      "width": 1024,
+      "overflow": 0,
+      "states": [],
+      "stories": 2,
+      "projects": 2,
+      "broken": 0
+    },
+    {
+      "mode": "stress",
+      "width": 1440,
+      "overflow": 0,
+      "states": [],
+      "stories": 2,
+      "projects": 2,
+      "broken": 0
+    },
+    {
+      "mode": "single",
+      "width": 320,
+      "overflow": 0,
+      "states": [],
+      "stories": 4,
+      "projects": 1,
+      "broken": 0
+    },
+    {
+      "mode": "single",
+      "width": 390,
+      "overflow": 0,
+      "states": [],
+      "stories": 4,
+      "projects": 1,
+      "broken": 0
+    },
+    {
+      "mode": "single",
+      "width": 768,
+      "overflow": 0,
+      "states": [],
+      "stories": 4,
+      "projects": 1,
+      "broken": 0
+    },
+    {
+      "mode": "single",
+      "width": 1024,
+      "overflow": 0,
+      "states": [],
+      "stories": 4,
+      "projects": 1,
+      "broken": 0
+    },
+    {
+      "mode": "single",
+      "width": 1440,
+      "overflow": 0,
+      "states": [],
+      "stories": 4,
+      "projects": 1,
+      "broken": 0
+    }
+  ],
+  "contrast": [
+    {
+      "key": "light-1440",
+      "y": 0,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 12.615,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.787,
+        "top": false
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 18,
+      "lowest": {
+        "name": "时间轴",
+        "ratio": 13.242,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 18,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 16.749,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 36,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.678,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 36,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 16.504,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 72,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.011,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 72,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 16.165,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 108,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.252,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 108,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.697,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 144,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 12.994,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 144,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.997,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 340,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 10.911,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 12.255,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 505,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 15.04,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 505,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.725,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 660,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 12.989,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 660,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 10.65,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 1000,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 11.871,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 1000,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 10.623,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 108,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.252,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 108,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.697,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 36,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 16.504,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 36,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.678,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440",
+      "y": 0,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 12.615,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.787,
+        "top": false
+      }
+    },
+    {
+      "key": "light-1440-solid",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.561,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440-solid",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 16.196,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440-contrast",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.848,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440-contrast",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.695,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1440-reduce",
+      "y": 600,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 11.154,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1440-reduce",
+      "y": 600,
+      "lowest": {
+        "name": "关于我",
+        "ratio": 14.544,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 12.729,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 16.59,
+        "top": false
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 15,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.443,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 15,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 16.877,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 30,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.431,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 30,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 16.135,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 46,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.286,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 46,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 15.02,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 69,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.027,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 69,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.173,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 92,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.11,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 92,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.173,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 320,
+      "lowest": {
+        "name": "cty-tool cty-menu-trigger",
+        "ratio": 11.226,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 320,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 13.711,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 460,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.691,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 460,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.868,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 750,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.185,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 750,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.844,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 46,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 13.286,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 46,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 15.02,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 12.729,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-390",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 16.59,
+        "top": false
+      }
+    },
+    {
+      "key": "light-390-solid",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.561,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390-solid",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 16.196,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390-contrast",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.695,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390-contrast",
+      "y": 340,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 14.848,
+        "top": true
+      }
+    },
+    {
+      "key": "light-390-reduce",
+      "y": 600,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 12.431,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-390-reduce",
+      "y": 600,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 15.38,
+        "top": true
+      }
+    },
+    {
+      "key": "light-320",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 12.729,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-320",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 16.634,
+        "top": false
+      }
+    },
+    {
+      "key": "light-375",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 12.729,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-375",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.995,
+        "top": false
+      }
+    },
+    {
+      "key": "light-430",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 12.704,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-430",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 16.148,
+        "top": false
+      }
+    },
+    {
+      "key": "light-701",
+      "y": 0,
+      "lowest": {
+        "name": "cty-verse",
+        "ratio": 12.561,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-701",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.531,
+        "top": false
+      }
+    },
+    {
+      "key": "light-768",
+      "y": 0,
+      "lowest": {
+        "name": "cty-profile",
+        "ratio": 12.285,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-768",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.183,
+        "top": false
+      }
+    },
+    {
+      "key": "light-820",
+      "y": 0,
+      "lowest": {
+        "name": "cty-verse",
+        "ratio": 12.502,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-820",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.302,
+        "top": false
+      }
+    },
+    {
+      "key": "light-901",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 7.216,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-901",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 5.783,
+        "top": false
+      }
+    },
+    {
+      "key": "light-960",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 9.375,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-960",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 8.539,
+        "top": false
+      }
+    },
+    {
+      "key": "light-1024",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 12.502,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-1024",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 13.504,
+        "top": false
+      }
+    },
+    {
+      "key": "light-1280",
+      "y": 0,
+      "lowest": {
+        "name": "cty-verse",
+        "ratio": 12.502,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-1280",
+      "y": 0,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 9.297,
+        "top": true
+      }
+    },
+    {
+      "key": "light-1536",
+      "y": 0,
+      "lowest": {
+        "name": "技术栈",
+        "ratio": 12.615,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-1536",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 15.697,
+        "top": false
+      }
+    },
+    {
+      "key": "light-1920",
+      "y": 0,
+      "lowest": {
+        "name": "从头越",
+        "ratio": 12.173,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-1920",
+      "y": 0,
+      "lowest": {
+        "name": "cty-tool",
+        "ratio": 8.664,
+        "top": true
+      }
+    },
+    {
+      "key": "light-2560",
+      "y": 0,
+      "lowest": {
+        "name": "从头越",
+        "ratio": 12.173,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-2560",
+      "y": 0,
+      "lowest": {
+        "name": "探索项目",
+        "ratio": 16.156,
+        "top": false
+      }
+    },
+    {
+      "key": "light-3440",
+      "y": 0,
+      "lowest": {
+        "name": "从头越",
+        "ratio": 11.945,
+        "top": false
+      }
+    },
+    {
+      "key": "dark-3440",
+      "y": 0,
+      "lowest": {
+        "name": "cty-profile",
+        "ratio": 16.178,
+        "top": false
+      }
+    },
+    {
+      "key": "light-synthetic",
+      "y": 670,
+      "lowest": {
+        "name": "首页",
+        "ratio": 10.146,
+        "top": true
+      }
+    },
+    {
+      "key": "dark-synthetic",
+      "y": 670,
+      "lowest": {
+        "name": "cty-brand",
+        "ratio": 10.079,
+        "top": true
+      }
+    }
+  ]
+}

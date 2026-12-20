@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArchivePagination, archivePage, archiveUrl } from "@/components/ArchivePagination";
 import { formatDate, getCategories, getPosts } from "@/lib/api";
 
 export async function generateMetadata({
@@ -7,11 +8,11 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ page?: string }>;
 }): Promise<Metadata> {
-  const page = Number((await searchParams).page ?? "1");
+  const page = archivePage((await searchParams).page);
   return {
     title: "技术文章",
     description: "嵌入式通信、测试自动化、工程工具、FPGA 与软件交付文章。",
-    alternates: { canonical: page > 1 ? `/articles?page=${page}` : "/articles" },
+    alternates: { canonical: archiveUrl("/articles", page) },
     robots: page > 1 ? { index: false, follow: true } : undefined,
   };
 }
@@ -22,8 +23,7 @@ export default async function ArticlesPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const requestedPage = Number((await searchParams).page ?? "1");
-  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const page = archivePage((await searchParams).page);
   const [{ data: articles, meta }, categories] = await Promise.all([
     getPosts(15, {}, page),
     getCategories(),
@@ -51,9 +51,9 @@ export default async function ArticlesPage({
                 <h2><Link href={`/articles/${article.slug}`}>{article.title}</Link></h2>
                 <p>{article.summary}</p>
                 <div className="tag-row">
-                  {article.tags.map((tag, tagIndex) => (
+                  {article.tags.map((tag, tagIndex) => article.tag_slugs[tagIndex] ? (
                     <Link href={`/tags/${article.tag_slugs[tagIndex]}`} key={tag}>#{tag}</Link>
-                  ))}
+                  ) : <span key={tag}>#{tag}</span>)}
                 </div>
               </div>
               <aside>
@@ -62,7 +62,7 @@ export default async function ArticlesPage({
               </aside>
             </article>
           ))}
-          {!articles.length ? (
+          {!articles.length && page === 1 ? (
             <div className="empty-state">
               <h2>还没有已发布文章</h2>
               <p>你可以先查看项目案例、能力地图或时间线。</p>
@@ -72,17 +72,11 @@ export default async function ArticlesPage({
               </div>
             </div>
           ) : null}
-          {totalPages > 1 ? (
-            <nav className="archive-pagination" aria-label="文章分页">
-              {page > 1 ? <Link href={`/articles?page=${page - 1}`} rel="prev">上一页</Link> : <span />}
-              <span>第 {page} / {totalPages} 页</span>
-              {page < totalPages ? <Link href={`/articles?page=${page + 1}`} rel="next">下一页</Link> : <span />}
-            </nav>
-          ) : null}
+          <ArchivePagination base="/articles" page={page} totalPages={totalPages} />
         </div>
         <aside className="archive-side">
           <div><span>公开文章</span><strong>{meta.total}</strong></div>
-          <div><span>当前页</span><strong>{page} / {totalPages}</strong></div>
+          {page <= totalPages ? <div><span>当前页</span><strong>{page} / {totalPages}</strong></div> : null}
         </aside>
       </div>
     </div>

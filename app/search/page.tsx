@@ -17,14 +17,15 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string; category?: string; page?: string }>;
 }) {
   const params = await searchParams;
-  const requestedPage = Number(params.page ?? "1");
+  const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value) ?? "";
+  const requestedPage = Number(first(params.page));
   const categories = await getCategories();
   return (
     <SearchClient
       categories={categories}
-      initialQuery={(params.q ?? "").slice(0, 100)}
-      initialCategory={(params.category ?? "").slice(0, 100)}
-      initialPage={Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1}
+      initialQuery={first(params.q).slice(0, 100)}
+      initialCategory={first(params.category).slice(0, 100)}
+      initialPage={Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1}
     />
   );
 }

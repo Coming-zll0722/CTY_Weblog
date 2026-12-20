@@ -3,12 +3,26 @@ import { getPosts, getProjects, getPublicSettingsOrDefaults } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
+// Preserve the other column and its links when one public list is unavailable.
+// null is a failed response, [] is a successful request with no content.
+async function publicItems<T extends { title: string; slug: string }>(
+  request: Promise<{ data: T[] }>,
+): Promise<T[] | null> {
+  try {
+    const response = await request;
+    if (!Array.isArray(response?.data)) return null;
+    return response.data.filter((item) => item?.title?.trim() && item.slug?.trim());
+  } catch {
+    return null;
+  }
+}
+
 export default async function Home() {
-  const [posts, projects, settings] = await Promise.all([
-    getPosts(4),
-    getProjects(20),
+  const [articles, projects, settings] = await Promise.all([
+    publicItems(getPosts(4)),
+    // Keep the rest of this public page available to resolve topic links.
+    publicItems(getProjects(20)),
     getPublicSettingsOrDefaults(),
   ]);
-  const selected = [...projects.data].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 2);
-  return <MinimalHome articles={posts.data} projects={selected} settings={settings} />;
+  return <MinimalHome articles={articles} projects={projects} settings={settings} />;
 }

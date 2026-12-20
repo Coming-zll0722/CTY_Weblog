@@ -1,4 +1,4 @@
-import { publicApiBase } from "@/lib/api";
+import { ApiError, publicApiBase } from "@/lib/api";
 
 export type User = {
   id: string;
@@ -41,8 +41,9 @@ export type AdminMedia = {
 };
 
 type AdminApiEnvelope<T> = {
-  data?: T;
-  error?: { message?: string };
+  data: T;
+  meta?: { total: number };
+  error?: { code?: string; message?: string };
 };
 
 export const emptyPost = {
@@ -98,11 +99,11 @@ export function csrfFromCookie(): string {
   return match ? decodeURIComponent(match[1]) : "";
 }
 
-export async function adminRequest<T>(
+async function adminResponse<T>(
   path: string,
   options: RequestInit = {},
   csrfToken = "",
-): Promise<T> {
+): Promise<AdminApiEnvelope<T>> {
   const headers = new Headers(options.headers);
   if (options.body && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
@@ -112,12 +113,33 @@ export async function adminRequest<T>(
     ...options,
     credentials: "include",
     headers,
+  }).catch(() => {
+    throw new Error("无法连接内容服务，请检查网络后重试。");
   });
-  if (response.status === 204) return undefined as T;
+  if (response.status === 204) return { data: undefined as T };
   const body = await response.json().catch(() => null) as AdminApiEnvelope<T> | null;
   if (!response.ok) {
-    throw new Error(body?.error?.message ?? "请求失败，请稍后重试。");
+    if (body?.error?.code === "VERSION_CONFLICT") {
+      throw new Error("其他编辑已更新此内容。请先复制本地修改，再刷新页面并重新选择该条目。刷新会丢弃未保存的修改。");
+    }
+    throw new ApiError(
+      response.status, body?.error?.code ?? "ADMIN_ERROR",
+      body?.error?.message ?? "请求失败，请稍后重试。",
+    );
   }
   if (!body || !("data" in body)) throw new Error("服务返回了无效响应。");
-  return body.data as T;
+  return body;
+}
+
+export async function adminRequest<T>(path: string, options: RequestInit = {}, csrfToken = "") {
+  return (await adminResponse<T>(path, options, csrfToken)).data;
+}
+
+export async function adminPage<T>(collection: "posts" | "projects", page: number, includeDeleted = true) {
+  const pageSize = includeDeleted ? 20 : 100;
+  const { data, meta } = await adminResponse<T[]>(
+    `/admin/${collection}?page=${page}&page_size=${pageSize}&include_deleted=${includeDeleted}`,
+  );
+  if (!Array.isArray(data)) throw new Error("列表格式无效，请重新加载。");
+  return { items: data, pages: Math.max(1, Math.ceil((meta?.total ?? data.length) / pageSize)) };
 }

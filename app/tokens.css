@@ -1,0 +1,115 @@
+/* Public UI and workspace share these semantic pairs. Keep archive aliases here. */
+:root {
+  --paper: #fffefa;
+  --surface: #fff;
+  --soft: #f0f4f6;
+  --tint: #eaf1f6;
+  --sky: #fbeedb;
+  --ink: #112a40;
+  --text: #384f61;
+  --muted: #53677a;
+  --line: #dce3e6;
+  --edge: #768797;
+  --sun: #e7491c;
+  --accent: #ab3715;
+  --action: #b63b19;
+  --on-action: #fff;
+  --focus: #00659b;
+  --success: #146741;
+  --warning: #825000;
+  --error: #ad232e;
+  --info: #115c96;
+  --glass: 255 254 250;
+  --scrim: rgb(4 17 32 / 38%);
+  --code-bg: #172033;
+  --code-text: #e4eaff;
+
+  --brand: var(--ink);
+  --link: var(--accent);
+  --hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  --pressed: color-mix(in srgb, var(--ink) 14%, transparent);
+  --selected: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  --bg: var(--paper);
+  --surface-muted: var(--soft);
+  --accent-text: var(--link);
+  --accent-soft: var(--selected);
+  --accent-ink: var(--on-action);
+
+  --font-brand: "Songti SC", STSong, "Noto Serif SC", SimSun, serif;
+  --font-latin: -apple-system, BlinkMacSystemFont, "Segoe UI";
+  --font: var(--font-latin), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --ui-title: 2.5rem;
+  --ui-section: 1.25rem;
+  --ui-item: 1.125rem;
+  --ui-body: .9375rem;
+  --ui-meta: .8125rem;
+  --weight-heading: 700;
+  --weight-action: 600;
+  --leading-heading: 1.35;
+  --leading-body: 1.73;
+  --tracking-brand: .105em;
+  --measure: 68ch;
+  --ui-site-width: 1320px;
+  --width: 1160px;
+  --gutter: max(20px, 5.5cqi);
+  --unit: 4px;
+  --space-panel: calc(6 * var(--unit));
+  --space-section: calc(15 * var(--unit));
+  --radius-control: 10px;
+  --ui-radius: 16px;
+  --radius: var(--ui-radius);
+  --radius-panel: 24px;
+  --border: 1px solid var(--line);
+  --shadow: none;
+  --shadow-panel: 0 24px 88px rgb(2 25 50 / 26%);
+  --layer-header: 50;
+  --layer-recovery: 90;
+  --target: 44px;
+  --icon: 20px;
+  --press-time: 120ms;
+  --feedback-time: 160ms;
+  --panel-time: 180ms;
+  --theme-time: 240ms;
+  --ease: cubic-bezier(.22, .7, .24, 1);
+}
+:root[data-theme="dark"] {
+  --paper: #091626;
+  --surface: #102236;
+  --soft: #16293e;
+  --tint: #152c43;
+  --sky: #03132a;
+  --ink: #f2f6fc;
+  --text: #c5d3e0;
+  --muted: #a6bbcc;
+  --line: #273b50;
+  --edge: #8499ac;
+  --sun: #ffab6c;
+  --accent: #ffad79;
+  --action: #ffb07c;
+  --on-action: #152435;
+  --focus: #8ed7ff;
+  --success: #8ae1b2;
+  --warning: #ffcf80;
+  --error: #ffacae;
+  --info: #93d4ff;
+  --glass: 10 26 43;
+  --scrim: rgb(1 9 20 / 62%);
+  --code-bg: #0c1120;
+  --code-text: #dce5ff;
+}
+@media (prefers-contrast: more) {
+  :root, :root[data-theme] {
+    --text: var(--ink);
+    --muted: var(--ink);
+    --line: var(--edge);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-time: 0ms;
+    --feedback-time: 0ms;
+    --panel-time: 0ms;
+    --theme-time: 0ms;
+  }
+}

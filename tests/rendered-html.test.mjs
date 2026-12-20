@@ -60,6 +60,17 @@ function mockApi(input) {
   const url = new URL(typeof input === "string" ? input : input.url);
   if (!url.pathname.startsWith("/api/v1")) return null;
   if (url.pathname === "/api/v1/posts") {
+    if (url.searchParams.has("category") || url.searchParams.has("tag")) {
+      const collection = url.searchParams.get("category") ?? url.searchParams.get("tag");
+      const page = Number(url.searchParams.get("page"));
+      const size = Number(url.searchParams.get("page_size"));
+      const total = collection === "history" ? 101 : 0;
+      const start = (page - 1) * size;
+      const data = Array.from({ length: Math.min(size, Math.max(0, total - start)) }, (_, i) => ({
+        ...post, id: String(start + i), slug: `entry-${start + i + 1}`,
+      }));
+      return Response.json({ success: true, data, meta: { page, page_size: size, total } });
+    }
     return Response.json({ success: true, data: [post], meta: { page: 1, page_size: 20, total: 1 } });
   }
   if (url.pathname === `/api/v1/posts/${post.slug}`) {
@@ -105,7 +116,10 @@ function mockApi(input) {
     });
   }
   if (url.pathname === "/api/v1/categories" || url.pathname === "/api/v1/tags") {
-    return Response.json({ success: true, data: [] });
+    return Response.json({ success: true, data: [
+      { id: "1", slug: "history", name: "历史记录" },
+      { id: "2", slug: "empty", name: "待整理" },
+    ] });
   }
   return Response.json(
     { success: false, error: { code: "NOT_FOUND", message: "Not found" } },
@@ -153,6 +167,9 @@ test("server-renders the technical publication home page", async () => {
   assert.match(html, /工程笔记/);
   assert.match(html, /嵌入式通信协议自动化测试平台/);
   assert.match(html, /代表项目/);
+  assert.match(html.replaceAll("<!-- -->", ""), /雄关漫道真如铁，而今迈步从头越。/);
+  assert.match(html, /探索项目/);
+  assert.doesNotMatch(html, /cty\.lab2|首页方案|模拟文章详情/);
   assert.doesNotMatch(html, /WORKFLOW|公开设置已生效|订阅 RSS/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
@@ -182,10 +199,12 @@ test("retired pages return 404 and are absent from the sitemap", async () => {
   assert.doesNotMatch(await response.text(), /\/(notes|resources)(?:<|\/)/);
 });
 
-test("offers the RSS subscription entry only on the contact page", async () => {
+test("links the feed from the footer and keeps the full subscription CTA on the contact page", async () => {
   for (const path of ["/", "/articles", "/about"]) {
     const response = await render(path);
-    assert.doesNotMatch(await response.text(), />订阅 RSS</, path);
+    const page = await response.text();
+    assert.match(page, /<a href="\/rss\.xml">RSS<\/a>/, path);
+    assert.doesNotMatch(page, />订阅 RSS</, path);
   }
 
   const contact = await render("/contact");
@@ -230,3 +249,18 @@ test("renders Mermaid Markdown during RSC client navigation", async () => {
   assert.doesNotMatch(payload, /\[object Object\]/);
   assert.doesNotMatch(payload, /"digest":/);
 });
+
+for (const section of ["categories", "tags"]) {
+  test(`${section} archives expose item 101 and distinguish missing, empty and past-end pages`, async () => {
+    const base = `/${section}/history`;
+    const first = await (await render(base)).text();
+    assert.match(first, new RegExp(`href="/${section}/history[?]page=2"`));
+    const last = await (await render(`${base}?page=7`)).text();
+    assert.match(last, /href="\/articles\/entry-101"/);
+    assert.match(last, new RegExp(`href="/${section}/history[?]page=6"`));
+    assert.doesNotMatch(last, /rel="next"/);
+    assert.match(await (await render(`${base}?page=8`)).text(), /返回第一页/);
+    assert.match(await (await render(`/${section}/empty`)).text(), /暂时没有已发布文章/);
+    assert.equal((await render(`/${section}/missing`)).status, 404);
+  });
+}

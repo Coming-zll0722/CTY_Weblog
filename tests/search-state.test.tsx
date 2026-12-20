@@ -72,3 +72,34 @@ test("category, pagination and history restoration keep results associated with 
   await act(async () => { await vi.advanceTimersByTimeAsync(251); });
   expect(fetchMock.mock.calls.at(-1)?.[0]).toContain("q=UDP&page=2");
 });
+
+test("retries the current page and clears it without losing keyboard focus", async () => {
+  vi.useFakeTimers();
+  const fetchMock = vi.fn()
+    .mockResolvedValueOnce(Response.json({ data: { items: [null] } }))
+    .mockResolvedValueOnce(result("TCP 恢复"));
+  vi.stubGlobal("fetch", fetchMock);
+  render(<SearchClient initialQuery="TCP" initialPage={2} />);
+  await act(async () => { await vi.advanceTimersByTimeAsync(251); });
+  fireEvent.click(screen.getByRole("button", { name: "重试" }));
+  await act(async () => { await vi.advanceTimersByTimeAsync(251); });
+  expect(fetchMock.mock.calls[1][0]).toContain("page=2");
+  expect(screen.getByRole("status")).toHaveTextContent("找到 1 条");
+  fireEvent.click(screen.getByRole("button", { name: "清除" }));
+  expect(screen.getByRole("textbox")).toHaveFocus();
+  expect(location.search).toBe("");
+  fireEvent.click(screen.getByRole("button", { name: "TCP" }));
+  expect(location.search).toBe("?q=TCP");
+  expect(screen.getByRole("status")).toHaveTextContent("正在搜索");
+});
+
+test("a stalled request times out and a late response cannot undo the error", async () => {
+  vi.useFakeTimers();
+  let finish!: (response: Response) => void;
+  vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((resolve) => { finish = resolve; })));
+  render(<SearchClient initialQuery="TCP" />);
+  await act(async () => { await vi.advanceTimersByTimeAsync(15251); });
+  await act(async () => { finish(result("过期结果")); });
+  expect(screen.getByRole("alert")).toHaveTextContent("搜索服务暂时不可用");
+  expect(screen.queryByText("过期结果")).toBeNull();
+});

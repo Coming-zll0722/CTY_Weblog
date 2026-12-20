@@ -6,6 +6,7 @@ export function ShareLink({ title, url }: { title: string; url: string }) {
   const [status, setStatus] = useState("");
 
   const share = async () => {
+    setStatus("");
     try {
       if (navigator.share) {
         await navigator.share({ title, url });
