@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test("visitor can move from the dashboard home to a complete article", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("从头越");
-  await page.getByRole("region", { name: "近期文章" }).getByRole("link", { name: "查看全部" }).click();
+  await page.getByRole("region", { name: "近期文章", exact: true }).getByRole("link", { name: "全部文章" }).click();
   await expect(page).toHaveURL(/\/articles$/);
   const firstArticle = page.locator(".archive-list .article-row h2 a").first();
   const firstTitle = await firstArticle.innerText();
@@ -31,7 +31,7 @@ test("home adapts across breakpoints without overflow or browser errors", async 
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(`${message.text()} ${message.location().url}`); });
   await page.goto("/");
-  await expect(page.locator(".home-project")).toBeVisible();
+  await expect(page.getByRole("region", { name: "代表项目" })).toBeVisible();
   await expect(page.locator(".home-status")).toHaveCount(0);
   for (const width of [320, 375, 390, 768, 1024, 1279, 1280, 1440, 1536, 1920]) {
     await page.setViewportSize({ width, height: 1024 });
@@ -43,10 +43,10 @@ test("home adapts across breakpoints without overflow or browser errors", async 
 test("mobile navigation restores focus and keeps the same content order", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator(".home-project")).toBeVisible();
+  await expect(page.getByRole("region", { name: "代表项目" })).toBeVisible();
   await expect(page.locator(".home-status")).toHaveCount(0);
-  const project = await page.locator(".home-project").boundingBox();
-  const recent = await page.locator(".home-recent").boundingBox();
+  const project = await page.getByRole("region", { name: "代表项目" }).boundingBox();
+  const recent = await page.getByRole("region", { name: "近期文章", exact: true }).boundingBox();
   expect(recent!.y).toBeLessThan(project!.y);
   const trigger = page.getByRole("button", { name: "打开导航菜单" });
   await trigger.click();
@@ -67,7 +67,7 @@ test("mobile navigation restores focus and keeps the same content order", async 
 test("home theme persists without placeholder metrics", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "显示设置" }).click();
-  const theme = page.getByRole("button", { name: "切换深浅色模式" });
+  const theme = page.getByRole("button", { name: "深色" });
   await theme.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
@@ -82,7 +82,10 @@ test("top search reaches the existing search page with its query", async ({ page
   await page.setViewportSize({ width: 1536, height: 1024 });
   await page.goto("/");
   await page.getByRole("banner").getByRole("link", { name: "搜索" }).click();
-  await expect(page).toHaveURL(/\/search$/);
-  await page.getByRole("textbox", { name: "搜索文章和项目" }).fill("跨栈");
+  const search = page.getByRole("dialog", { name: "站内搜索" });
+  await search.getByRole("searchbox", { name: "搜索文章和项目" }).fill("跨栈");
+  await search.getByRole("link", { name: "完整搜索" }).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/search" && url.searchParams.get("q") === "跨栈");
+  await expect(page.getByRole("textbox", { name: "搜索文章和项目" })).toHaveValue("跨栈");
   await expect(page.locator(".search-results")).toContainText("跨栈集成文章");
 });

@@ -1,0 +1,136 @@
+.cty-wrap {
+  width: min(var(--width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.cty-home {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.cty-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--sky);
+  --scene-small: url("/home/ridge-sm.webp");
+  --scene-medium: url("/home/ridge-md.webp");
+  --scene-large: url("/home/ridge.webp");
+}
+[data-theme="dark"] .cty-hero {
+  --scene-small: url("/home/night-sm.webp");
+  --scene-medium: url("/home/night-md.webp");
+  --scene-large: url("/home/night.webp");
+}
+/* CSS selects only the resolved theme, even when saved mode overrides the OS.
+   The sky remains readable if the decorative artwork fails. */
+.cty-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--scene-large) 76% 57% / cover no-repeat;
+  background-image: image-set(var(--scene-medium) 1x, var(--scene-large) 1.4x);
+}
+.cty-intro {
+  padding-bottom: clamp(82px, 7.8cqi, 194px);
+  padding-top: calc(clamp(110px, 9.2cqi, 200px) + env(safe-area-inset-top));
+}
+.cty-intro h1 {
+  font: var(--weight-heading) clamp(4.5rem, 6cqi, 6.6rem)/1.14 var(--font-brand);
+  letter-spacing: var(--tracking-brand);
+  margin: 0 0 0 -.028em;
+}
+.cty-intro p { line-height: var(--leading-body); max-width: min(52%, 34em); }
+.cty-verse {
+  margin: 18px 0 8px;
+  font-size: clamp(1.18rem, 1.44cqi, 1.48rem);
+  font-weight: var(--weight-action);
+  letter-spacing: .065em;
+}
+.cty-profile { font-size: 1.03rem; letter-spacing: .01em; text-wrap: balance; }
+.cty-actions {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-top: 27px;
+}
+.cty-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  gap: 9px;
+  padding-inline: 6px;
+  font-size: .95rem;
+  font-weight: var(--weight-action);
+  transition: color var(--feedback-time), scale var(--press-time) var(--ease);
+}
+.cty-actions a:first-child {
+  background: var(--action);
+  color: var(--on-action);
+  padding: 11px 22px;
+  border-radius: 40px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cty-actions a:active { scale: .96; }
+}
+.cty-actions svg { transition: transform var(--panel-time) var(--ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cty-actions a:hover svg { transform: translateX(3px); }
+  .cty-actions a:first-child:hover { filter: brightness(1.06); }
+  .cty-actions a:last-child:hover { color: var(--link); }
+}
+@container site (width > 1536px) {
+  .cty-hero::before { background-image: var(--scene-large); }
+}
+@container site (width > 2300px) {
+  .cty-hero { display: grid; align-items: center; min-height: 26cqi; }
+  .cty-hero::before { background-position: center 42%; }
+}
+@container site (max-width: 1100px) {
+  .cty-intro { padding-block: calc(109px + env(safe-area-inset-top)) 86px; }
+  .cty-hero::before { background-position: 73% 55%; }
+}
+@container site (max-width: 900px) {
+  .cty-intro { padding-block: calc(99px + env(safe-area-inset-top)) 120px; }
+  .cty-profile { font-size: .95rem; }
+  .cty-intro .cty-profile { max-width: 60%; }
+  .cty-hero::before {
+    top: auto;
+    height: min(45cqi, 360px);
+    background-position: 82% bottom;
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+}
+@container site (max-width: 700px) {
+  .cty-intro { padding-block: calc(84px + env(safe-area-inset-top)) clamp(158px, 42cqi, 210px); }
+  .cty-intro h1 { font-size: clamp(3.2rem, 13.8cqi, 4.2rem); }
+  .cty-intro p, .cty-intro .cty-profile { max-width: 100%; }
+  .cty-verse { font-size: clamp(.94rem, 4.35cqi, 1.12rem); margin: 13px 0 6px; letter-spacing: .035em; }
+  .cty-profile { font-size: .89rem; text-wrap: balance; letter-spacing: 0; }
+  .cty-hero::before {
+    height: clamp(216px, 56cqi, 286px);
+    background-position: 94% bottom;
+    background-image: var(--scene-small);
+    background-image: image-set(var(--scene-small) 1x, var(--scene-medium) 2x, var(--scene-large) 3x);
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
+  .cty-actions { gap: 8px 16px; margin-top: 16px; }
+  .cty-actions a { font-size: .9rem; }
+  .cty-actions a:first-child { padding: 9px 17px; }
+}
+@container site (max-width: 365px) {
+  .cty-intro { padding-block: calc(79px + env(safe-area-inset-top)) 145px; }
+  .cty-hero::before { height: 192px; }
+  .cty-verse { letter-spacing: 0; }
+}
+/* At enlarged text sizes keep the copy out of the sky's focal point. */
+@container site (width < 42rem) and (width > 700px) {
+  .cty-hero::before { top: auto; height: 300px; mask-image: linear-gradient(transparent, #000 35%); }
+  .cty-intro { padding-bottom: 230px; }
+  .cty-intro p, .cty-intro .cty-profile { max-width: 100%; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cty-hero::before { display: none; }
+  .cty-intro { padding-bottom: 48px; }
+  .cty-actions a { border: 1px solid currentColor; }
+}

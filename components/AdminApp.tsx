@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { ApiError } from "@/lib/api";
 import { PostManager, ProjectManager } from "@/components/admin/ContentManagers";
 import {
   MediaManager,
@@ -29,23 +30,47 @@ type Tab =
 
 export function AdminApp() {
   const [user, setUser] = useState<User | null>(null);
+  const unsavedRef = useRef(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [checkAttempt, setCheckAttempt] = useState(0);
   const [checking, setChecking] = useState(true);
   const [csrf, setCsrf] = useState("");
   const [error, setError] = useState("");
   const [tab, setTab] = useState<Tab>("overview");
 
   useEffect(() => {
+    let active = true;
     adminRequest<User>("/auth/me")
       .then((current) => {
+        if (!active) return;
         setUser(current);
         setCsrf(csrfFromCookie());
       })
-      .catch(() => setUser(null))
-      .finally(() => setChecking(false));
-  }, []);
+      .catch((caught) => {
+        if (!active) return;
+        setUser(null);
+        if (!(caught instanceof ApiError && caught.status === 401)) {
+          setError("暂时无法确认登录状态，请稍后重试。");
+        }
+      })
+      .finally(() => { if (active) setChecking(false); });
+    return () => { active = false; };
+  }, [checkAttempt]);
 
   if (checking) {
-    return <div className="admin-loading">正在检查登录状态…</div>;
+    return <div className="admin-loading" role="status">正在检查登录状态…</div>;
+  }
+  if (!user && error) {
+    return (
+      <div className="admin-loading">
+        <p role="alert">{error}</p>
+        <button className="button secondary" onClick={() => {
+          setChecking(true);
+          setError("");
+          setCheckAttempt((previous) => previous + 1);
+        }}>重新检查</button>
+      </div>
+    );
   }
   if (!user) {
     return (
@@ -59,7 +84,12 @@ export function AdminApp() {
     );
   }
 
+  const canLeave = () => !unsavedRef.current || window.confirm("尚有未保存的修改，确定放弃并离开？");
+
   const logout = async () => {
+    if (loggingOut || !canLeave()) return;
+    setLoggingOut(true);
+    setError("");
     try {
       await adminRequest<void>(
         "/auth/logout",
@@ -68,8 +98,11 @@ export function AdminApp() {
       );
       setUser(null);
       setCsrf("");
+      setTab("overview");
     } catch (caught) {
       setError((caught as Error).message);
+    } finally {
+      setLoggingOut(false);
     }
   };
 
@@ -91,23 +124,30 @@ export function AdminApp() {
         {labels.map(([value, label]) => (
           <button
             className={tab === value ? "active" : ""}
-            onClick={() => setTab(value)}
+            disabled={loggingOut}
+            onClick={() => {
+              if (tab === value || !canLeave()) return;
+              setError("");
+              setTab(value);
+            }}
             aria-current={tab === value ? "page" : undefined}
             key={value}
           >
             {label}
           </button>
         ))}
-        <button className="admin-logout" onClick={logout}>退出登录</button>
       </aside>
       <section>
         <div className="admin-head">
           <div><span>已登录为 {user.email}</span><h2>{user.display_name}</h2></div>
+          <button className="admin-logout" disabled={loggingOut} onClick={logout}>
+            {loggingOut ? "正在退出…" : "退出登录"}
+          </button>
         </div>
         {error ? <p className="admin-error" role="alert">{error}</p> : null}
         {tab === "overview" ? <AdminOverview /> : null}
-        {tab === "posts" ? <PostManager csrf={csrf} onError={setError} /> : null}
-        {tab === "projects" ? <ProjectManager csrf={csrf} onError={setError} /> : null}
+        {tab === "posts" ? <PostManager unsavedRef={unsavedRef} csrf={csrf} /> : null}
+        {tab === "projects" ? <ProjectManager unsavedRef={unsavedRef} csrf={csrf} /> : null}
         {tab === "taxonomy" ? <TaxonomyManager csrf={csrf} onError={setError} /> : null}
         {tab === "site" ? <SiteManager csrf={csrf} onError={setError} /> : null}
         {tab === "media" ? <MediaManager csrf={csrf} onError={setError} /> : null}

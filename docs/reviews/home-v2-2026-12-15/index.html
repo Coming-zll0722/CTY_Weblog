@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从头越 · 首页验收对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1760px;background:#fbf9f4;color:#122c40;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+a{color:#98401b;text-underline-offset:4px}a:hover{color:#662609}h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.2}h1{font-size:clamp(32px,4vw,64px);margin:.3em 0}h2{border-top:1px solid #c7cacf;padding-top:30px;margin:48px 0 18px}
+p,small{color:#485d6c}small{font-weight:650;letter-spacing:.12em}nav,form{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0}fieldset{margin:0;padding:0;border:0;display:flex;flex-wrap:wrap}label{cursor:pointer;display:flex;align-items:center;padding:9px 14px;gap:5px;background:#eeeae0;min-height:44px}
+label:has(:checked){background:#163349;color:white}input{accent-color:#a43f15;margin:0}label:focus-within,a:focus-visible{outline:3px solid #c44a12;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.two{grid-template-columns:1fr 1fr}.phone{max-width:1218px;margin:auto}.details{grid-template-columns:repeat(5,1fr)}
+figure{margin:0}img,video{width:100%;display:block;border:1px solid #19344620;border-radius:6px;background:#fff}figcaption{font-weight:600;margin-bottom:9px}video{max-height:560px;background:#0a1928}
+@media(max-width:850px){.grid{grid-template-columns:1fr;max-width:660px}.details{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{max-width:390px}.two{margin:0}label{padding:8px}h2{margin-top:30px}}
+</style>
+<main>
+<small>DEVLELIN.XYZ　 /　2026.12.15</small>
+<h1>从头越 · 首页验收对照</h1>
+<p>旧版和正式实现使用同一组隔离种子内容。C3 使用原型示例。选择尺寸与主题，点击任意截图可查看大图。</p>
+<form>
+<fieldset aria-label="视口"><label><input type="radio" name="width" value="1440" checked>桌面 1440 × 900</label><label><input type="radio" name="width" value="390">手机 390 × 844</label></fieldset>
+<fieldset aria-label="主题"><label><input type="radio" name="theme" value="light" checked>晨光</label><label><input type="radio" name="theme" value="dark">月夜</label></fieldset>
+</form>
+<div id="compare" class="grid" aria-live="polite"></div>
+<nav><a href="../../../work/v2/Home.html">体验离线首页 ↗</a><a id="full">查看正式首页长图 ↗</a><a href="README.md">工程与验证记录</a><a href="results.json">测量数据</a></nav>
+<h2>导航与主题切换</h2>
+<p>月夜下滚 72 px 与 660 px 的导航局部。滚动反向时，导航材质直接跟随当前位置。</p>
+<div class="grid two" id="bar"></div>
+<p>下方视频和长图使用本机工作区文件。录屏包含慢滚、快滚、回退、显示设置、主题、搜索和 TCP 分帧。</p>
+<div class="grid two">
+<video controls preload="metadata" aria-label="桌面版交互录屏" src="../../../work/v2/video/desktop.webm"></video>
+<video controls preload="metadata" aria-label="手机版交互及菜单录屏" src="../../../work/v2/video/mobile.webm"></video>
+</div>
+<h2>移动端操作与内容状态</h2>
+<div id="tools" class="grid details"></div>
+<h2>平板、超宽屏与接口降级</h2>
+<div id="other" class="grid"></div>
+<h2>验收摘要</h2>
+<p>28 个视口分别检查晨光与月夜，自动布局未见整页横向溢出。390 px 首个项目标题底边从约 813 px 提前至 780 px。导航合成背景对比度抽样最低 8.66∶1。</p>
+<p>本地构建的 LCP 中位数从桌面 132 ms、手机 124 ms 变为 160 ms、148 ms。引入山景图增加了资源成本。测试绕过网络传输，线上表现仍待测量。</p>
+</main>
+<script>
+const form=document.querySelector('form');
+function gallery(id,rows){
+ const panel=document.getElementById(id);
+ panel.replaceChildren(...rows.map(([key,caption])=>{
+  const fig=document.createElement('figure'),a=document.createElement('a'),img=new Image(),title=document.createElement('figcaption');
+  title.textContent=img.alt=caption;
+  a.href=img.src='images/'+key+'.webp';
+  a.append(img);fig.append(title,a);return fig;
+ }));
+}
+function show(){
+ const data=new FormData(form),w=data.get('width'),t=data.get('theme');
+ document.getElementById('compare').classList.toggle('phone',w==='390');
+ gallery('compare',[['before','01　重构前'],['C3','02　C3 原型'],['home','03　正式实现']].map(([key,label])=>[key+'-'+w+'-'+t,label]));
+ document.getElementById('full').href='../../../work/v2/final/'+t+'-'+w+'-full.png';
+}
+form.onchange=show;show();
+gallery('bar',[['scroll','过渡中'],['float','离开山景后']]);
+gallery('tools',[['menu','导航菜单'],['settings','显示设置'],['search','快捷搜索'],['tcp','模拟末帧残缺'],['empty','暂无内容']]);
+gallery('other',[['tablet','平板 · 768 px'],['wide','超宽 · 2560 px'],['failure','接口不可用']]);
+</script>
+</html>

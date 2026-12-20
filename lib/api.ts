@@ -326,6 +326,7 @@ export async function getPublicLinksOrEmpty(): Promise<PublicLink[]> {
 
 export function formatDate(value: string | null): string {
   if (!value) return "未发布";
+  if (!Number.isFinite(Date.parse(value))) return "日期未知";
   return new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
     month: "2-digit",
@@ -338,7 +339,7 @@ export function formatProjectPeriod(
   startedAt: string | null,
   endedAt: string | null,
 ): string {
-  if (!startedAt) return "持续维护";
+  if (!startedAt) return endedAt ? `截至 ${endedAt}` : "周期未注明";
   const year = (value: string) => new Date(`${value}T00:00:00Z`).getUTCFullYear();
   return `${year(startedAt)} — ${endedAt ? year(endedAt) : "至今"}`;
 }

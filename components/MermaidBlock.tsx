@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollRegion } from "@/components/ScrollRegion";
 import { useEffect, useId, useState } from "react";
 
 export function MermaidBlock({ chart }: { chart: string }) {
@@ -26,10 +27,14 @@ export function MermaidBlock({ chart }: { chart: string }) {
     const id = `mermaid-${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
     import("mermaid")
       .then(async ({ default: mermaid }) => {
+        if (!active) return;
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
           theme,
+          suppressErrorRendering: true,
+          flowchart: { useMaxWidth: false },
+          sequence: { useMaxWidth: false },
         });
         const result = await mermaid.render(id, chart);
         if (active) {
@@ -47,13 +52,10 @@ export function MermaidBlock({ chart }: { chart: string }) {
   }, [chart, reactId, theme]);
 
   if (error) return <p className="diagram-error">{error}</p>;
-  if (!svg) return <div className="diagram-loading">正在绘制图表…</div>;
+  if (!svg) return <div role="status" className="diagram-loading">正在绘制图表…</div>;
   return (
-    <div
-      className="mermaid-diagram"
-      role="img"
-      aria-label="文章中的 Mermaid 图表"
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    <ScrollRegion label="图表" className="mermaid-diagram">
+      <div role="img" aria-label="文章中的 Mermaid 图表" dangerouslySetInnerHTML={{ __html: svg }} />
+    </ScrollRegion>
   );
 }

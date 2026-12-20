@@ -6,6 +6,10 @@ import { getPublicSettingsOrDefaults } from "@/lib/api";
 import { getSiteOrigin } from "@/lib/site-origin";
 import "./globals.css";
 import "./minimal.css";
+import "./hero.css";
+import "./home-v2.css";
+import "./navigation.css";
+import "./interactive.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [incoming, settings] = await Promise.all([headers(), getPublicSettingsOrDefaults()]);
@@ -50,7 +54,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.dataset.layout=localStorage.getItem('site-layout')==='desktop'?'desktop':'auto'}catch(_){document.documentElement.dataset.layout='auto'}})();` }} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var saved=localStorage.getItem('theme');var dark=saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}})();`,
+            __html: `(function(){var saved;try{saved=localStorage.getItem('theme')}catch(_){}document.documentElement.dataset.mode=saved==='dark'||saved==='light'?saved:'auto';var dark=saved==='dark'||(saved!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light'})();`,
           }}
         />
         {/* Vinext does not yet expose Next.js font/CSS asset handling for KaTeX. */}

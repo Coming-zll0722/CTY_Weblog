@@ -51,7 +51,7 @@ function ProjectSection({
   return (
     <section className="case-section" id={id}>
       <h2>{title}</h2>
-      <div className="prose"><MarkdownContent source={source} /></div>
+      <div className="prose"><MarkdownContent source={source} idPrefix={`${id}-`} /></div>
     </section>
   );
 }
@@ -71,9 +71,9 @@ export default async function ProjectDetail({
     throw error;
   }
   const settings = await getPublicSettingsOrDefaults();
-  const period = [project.started_at, project.ended_at ?? "至今"]
-    .filter(Boolean)
-    .join(" — ");
+  const period = project.started_at
+    ? `${project.started_at} — ${project.ended_at || "至今"}`
+    : project.ended_at ? `截至 ${project.ended_at}` : "";
   const projectJsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -96,17 +96,16 @@ export default async function ProjectDetail({
     { id: "solution", title: "方案与取舍", source: [project.solutions_md, project.features_md].filter(Boolean).join("\n\n") },
     { id: "validation", title: "验证与结果", source: project.outcomes_md },
     { id: "next", title: "复盘", source: project.next_steps_md },
-  ].filter((section) => section.source);
+  ].filter((section) => section.source?.trim());
+  if (!sections.length && project.content_md?.trim()) {
+    sections.push({ id: "overview", title: "项目概览", source: project.content_md });
+  }
 
   return (
     <div className="section-shell project-detail page-shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: projectJsonLd }} />
       <Breadcrumbs section="项目" href="/projects" title={project.title} />
       <header>
-        <div className="project-meta">
-          <span>{project.status}</span>
-          <span>{period}</span>
-        </div>
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
         {project.tags.length ? (
@@ -125,9 +124,9 @@ export default async function ProjectDetail({
         ) : null}
       </header>
       <dl className="project-meta-list">
-        <div><span>状态</span><strong>{project.status}</strong></div>
-        <div><span>周期</span><strong>{period || "持续维护"}</strong></div>
-        <div><span>保密</span><strong>{project.confidentiality_note || "使用脱敏与模拟资料"}</strong></div>
+        <div><dt>状态</dt><dd>{project.status || "未注明"}</dd></div>
+        {period ? <div><dt>周期</dt><dd>{period}</dd></div> : null}
+        {project.confidentiality_note ? <div><dt>保密</dt><dd>{project.confidentiality_note}</dd></div> : null}
       </dl>
       {sections.length ? (
         <nav className="case-nav" aria-label="案例章节">

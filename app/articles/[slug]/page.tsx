@@ -69,6 +69,11 @@ export default async function ArticleDetail({
   ]);
   const { previous, next, related } = context;
   const headings = extractHeadings(article.content_md);
+  const tagLinks = article.tags.map((tag, index) => article.tag_slugs[index] ? (
+    <Link key={tag} href={`/tags/${article.tag_slugs[index]}`}>
+      #{tag}
+    </Link>
+  ) : <span key={tag}>#{tag}</span>);
   const canonicalUrl = absoluteSiteUrl(`/articles/${article.slug}`);
   const articleJsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -137,26 +142,25 @@ export default async function ArticleDetail({
             </a>
           ))}
           {!headings.length ? <span>正文暂无分节</span> : null}
-          <b>文章标签</b>
-          {article.tags.map((tag, index) => (
-            <Link key={tag} href={`/tags/${article.tag_slugs[index]}`}>
-              #{tag}
-            </Link>
-          ))}
+          {article.tags.length ? <b>文章标签</b> : null}
+          {tagLinks}
         </aside>
       </div>
-      <nav className="article-pagination">
-        {previous ? (
-          <Link href={`/articles/${previous.slug}`}>
-            <span>上一篇</span>{previous.title}
-          </Link>
-        ) : <span />}
-        {next ? (
-          <Link href={`/articles/${next.slug}`}>
-            <span>下一篇</span>{next.title}
-          </Link>
-        ) : <span />}
-      </nav>
+      {tagLinks.length ? <div className="tag-row mobile-tags">{tagLinks}</div> : null}
+      {previous || next ? (
+        <nav className="article-pagination" aria-label="相邻文章">
+          {previous ? (
+            <Link href={`/articles/${previous.slug}`}>
+              <span>上一篇</span>{previous.title}
+            </Link>
+          ) : <span />}
+          {next ? (
+            <Link href={`/articles/${next.slug}`}>
+              <span>下一篇</span>{next.title}
+            </Link>
+          ) : <span />}
+        </nav>
+      ) : null}
       {related.length ? (
         <section className="related-list">
           <div className="section-heading compact"><h2>相关文章</h2></div>

@@ -21,12 +21,16 @@ function headingBase(title: string): string {
 }
 
 export function createHeadingIdFactory(): (title: string) => string {
+  const used = new Set<string>();
   const counts = new Map<string, number>();
   return (title: string) => {
     const base = headingBase(title);
-    const count = counts.get(base) ?? 0;
+    let count = counts.get(base) ?? 0;
+    while (used.has(count === 0 ? base : `${base}-${count}`)) count++;
     counts.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count}`;
+    const id = count === 0 ? base : `${base}-${count}`;
+    used.add(id);
+    return id;
   };
 }
 

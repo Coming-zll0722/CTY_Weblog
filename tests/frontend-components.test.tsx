@@ -9,6 +9,18 @@ import { SiteFrame } from "@/components/SiteFrame";
 import { defaultPublicSettings } from "@/lib/api";
 
 beforeEach(() => {
+  // jsdom does not implement the modal top layer. Browser tests exercise native
+  // focus isolation and scroll locking, here we model just the open/close API.
+  Object.assign(HTMLDialogElement.prototype, {
+    showModal(this: HTMLDialogElement) {
+      this.open = true;
+      this.querySelector("button")?.focus();
+    },
+    close(this: HTMLDialogElement) {
+      this.open = false;
+    },
+  });
+  document.documentElement.removeAttribute("data-mode");
   vi.stubGlobal("matchMedia", vi.fn(() => ({
     matches: false,
     media: "",
@@ -85,16 +97,16 @@ test("theme and mobile navigation controls update accessible state", async () =>
   });
 
   fireEvent.click(screen.getByRole("button", { name: "显示设置" }));
-  fireEvent.click(screen.getByRole("button", { name: "切换深浅色模式" }));
-  fireEvent.keyDown(window, { key: "Escape" });
+  fireEvent.click(screen.getByRole("button", { name: "深色" }));
+  fireEvent.keyDown(document.activeElement!, { key: "Escape" });
   expect(document.documentElement).toHaveAttribute("data-theme", "dark");
   expect(localStorage.getItem("theme")).toBe("dark");
-  const header = container.querySelector(".personal-topbar");
+  const header = container.querySelector(".cty-header");
   expect(header).not.toBeNull();
   expect(within(header as HTMLElement).getAllByRole("link", { name: "搜索" })[0]).toHaveAttribute("href", "/search");
   expect(screen.getByRole("link", { name: "管理员入口" })).toHaveAttribute("href", "/admin");
   expect(screen.getByText(/© .*从头越.*从头越.blog/)).toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: /RSS/ })).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "RSS" })).toHaveAttribute("href", "/rss.xml");
 
   const menu = screen.getByRole("button", { name: "打开导航菜单" });
   expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -103,17 +115,17 @@ test("theme and mobile navigation controls update accessible state", async () =>
   const dialog = screen.getByRole("dialog", { name: "导航菜单" });
   expect(dialog).toHaveAttribute("aria-modal", "true");
   expect(within(dialog).getByRole("link", { name: "技术栈" })).toHaveAttribute("href", "/stack");
-  expect(document.body.style.overflow).toBe("hidden");
+  expect(dialog).toHaveAttribute("open");
   const first = within(dialog).getByRole("button", { name: "关闭导航" });
   const last = within(dialog).getByRole("link", { name: "联系" });
   expect(first).toHaveFocus();
-  fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+  fireEvent.keyDown(document.activeElement!, { key: "Tab", shiftKey: true });
   expect(last).toHaveFocus();
-  fireEvent.keyDown(window, { key: "Tab" });
+  fireEvent.keyDown(document.activeElement!, { key: "Tab" });
   expect(first).toHaveFocus();
-  fireEvent.keyDown(window, { key: "Escape" });
+  fireEvent.keyDown(document.activeElement!, { key: "Escape" });
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(document.body.style.overflow).toBe("");
+  expect(document.querySelector("dialog[open]")).toBeNull();
   expect(menu).toHaveFocus();
 });
 
@@ -140,13 +152,13 @@ test("display settings contain appearance and layout and restore focus when clos
   expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(within(dialog).getByText("外观颜色")).toBeInTheDocument();
   expect(within(dialog).queryByRole("navigation")).not.toBeInTheDocument();
-  fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+  fireEvent.keyDown(document.activeElement!, { key: "Tab", shiftKey: true });
   expect(within(dialog).getByRole("button", { name: "桌面" })).toHaveFocus();
   fireEvent.click(within(dialog).getByRole("button", { name: "桌面" }));
   expect(localStorage.getItem("site-layout")).toBe("desktop");
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(trigger).toHaveFocus();
-  expect(document.body.style.overflow).toBe("");
+  expect(document.querySelector("dialog[open]")).toBeNull();
 });
 
 test("footer exposes the ICP registration through the MIIT lookup", () => {
@@ -325,6 +337,9 @@ test("authenticated admin can update typed public site settings", async () => {
   const siteName = await screen.findByRole("textbox", { name: "站点名称" });
   expect(siteName).toHaveValue("旧站点名称");
   fireEvent.change(siteName, { target: { value: "新的工程笔记" } });
+  fireEvent.click(screen.getByRole("button", { name: "应用范围" }));
+  await waitFor(() => expect(screen.getByRole("button", { name: "应用范围" })).toBeEnabled());
+  expect(siteName).toHaveValue("新的工程笔记");
   fireEvent.click(screen.getByRole("button", { name: "保存设置" }));
 
   await waitFor(() => {
@@ -347,4 +362,22 @@ test("responsive stylesheet includes compact navigation and admin layouts", () =
   expect(css).toMatch(/@font-face[\s\S]*maozedong-1\.ttf/);
   expect(readFileSync(path.join(process.cwd(), "public", "maozedong-1.ttf")).byteLength)
     .toBeGreaterThan(100_000);
+});
+
+test("a newer clipboard failure survives old timers and out-of-order writes", async () => {
+  vi.useFakeTimers();
+  let finish!: () => void;
+  const writeText = vi.fn()
+    .mockResolvedValueOnce(undefined)
+    .mockImplementationOnce(() => new Promise<void>((resolve) => { finish = resolve; }))
+    .mockRejectedValueOnce(new Error("denied"));
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+  render(<CopyableCode text="a"><code>a</code></CopyableCode>);
+  const copy = screen.getByRole("button", { name: "复制代码" });
+  await act(async () => { fireEvent.click(copy); });
+  expect(screen.getByRole("status")).toHaveTextContent("已复制");
+  fireEvent.click(copy);
+  await act(async () => { fireEvent.click(copy); });
+  await act(async () => { finish(); await vi.advanceTimersByTimeAsync(3000); });
+  expect(screen.getByRole("status")).toHaveTextContent("复制失败，请手动选择代码复制");
 });

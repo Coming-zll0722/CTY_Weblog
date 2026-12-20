@@ -38,7 +38,7 @@ html[data-layout="desktop"] .site-layout { min-width: 1280px; }
 .layout-recovery { display: none; }
 @media (max-width: 1279px) {
   html[data-layout="desktop"] .layout-recovery { position: fixed; z-index: 90; top: 80px; left: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: calc(100vw - 24px); padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; }
-  .layout-recovery button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+  .layout-recovery button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); cursor: pointer; }
   html[data-layout="desktop"] .personal-footer { padding-bottom: 96px; }
 }
 
@@ -303,20 +303,7 @@ html[data-layout="desktop"] .site-layout { min-width: 1280px; }
 .personal-footer a:hover {
   color: var(--accent);
 }
-.personal-main .reading-progress {
-  top: 80px;
-}
-.personal-main .case-nav {
-  top: 84px;
-}
-.personal-main .toc,
-.personal-main .archive-side {
-  top: 100px;
-}
-.personal-main .prose h2,
-.personal-main .prose h3 {
-  scroll-margin-top: 110px;
-}
+.personal-main .archive-side { top: calc(var(--topbar-height, 69px) + 24px); }
 
 .home-bento {
   display: grid;

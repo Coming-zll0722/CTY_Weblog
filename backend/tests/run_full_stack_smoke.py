@@ -43,7 +43,22 @@ async def initialize(database_url: str) -> None:
                 title="跨栈集成文章",
                 slug="full-stack-integration",
                 summary="由真实 FastAPI 和临时数据库提供的跨栈集成验证内容。",
-                content_md="# 跨栈集成",
+                content_md=(
+                    "# 跨栈集成\n\n## 重复标题\n\n"
+                    + "a" * 150
+                    + "\n\n```python\n"
+                    + 'print("'
+                    + "x" * 95
+                    + '")\n\n    # test\n```\n\n'
+                    + "## 重复标题\n\n"
+                    + "|A|B|C|D|E|F|G|H|\n|--|--|--|--|--|--|--|--|\n|1|2|3|4|5|6|7|8|\n\n"
+                    + "$$\n"
+                    + "x^{2}+" * 24
+                    + "y\n$$\n\n"
+                    + "```mermaid\nflowchart LR\nA --> B --> C --> D --> E --> F --> G\n```\n\n"
+                    + "![测试图片](/brand/icon-light.png)\n\n"
+                    + "测试段落。\n\n" * 24
+                ),
                 status="published",
                 author_id=user.id,
                 confidentiality_checked=True,
@@ -126,7 +141,7 @@ def patch_windows_standalone_asset_lookup() -> None:
     source = cache_path.read_text(encoding="utf8")
     needle = "return this.entries.get(pathname);"
     replacement = (
-        'return this.entries.get(pathname) '
+        "return this.entries.get(pathname) "
         '?? this.entries.get("/" + pathname.slice(1).replaceAll("/", "\\\\"));'
     )
     if needle not in source:
@@ -217,13 +232,13 @@ def main() -> None:
                     if route == "/stack" and "<h1>能力地图</h1>" not in body:
                         raise RuntimeError("Stack returned HTTP 200 without its actual content")
                     if route == "/" and (
-                        "跨栈集成文章" not in body
-                        or "https://devlelin.xyz" not in body
+                        "跨栈集成文章" not in body or "https://devlelin.xyz" not in body
                     ):
-                        raise RuntimeError("Vinext SSR did not include API content and formal origin")
+                        raise RuntimeError(
+                            "Vinext SSR did not include API content and formal origin"
+                        )
                     if route in ("/robots.txt", "/sitemap.xml", "/rss.xml") and (
-                        "https://devlelin.xyz" not in body
-                        or "localhost" in body
+                        "https://devlelin.xyz" not in body or "localhost" in body
                     ):
                         raise RuntimeError(f"SEO endpoint used the wrong origin: {route}")
                     if route == "/":
@@ -235,12 +250,8 @@ def main() -> None:
                                 f"http://127.0.0.1:8766{stylesheet}", timeout=5
                             ) as asset_response:
                                 if asset_response.status != 200:
-                                    raise RuntimeError(
-                                        f"Vinext stylesheet failed: {stylesheet}"
-                                    )
-            browser_environment = environment | {
-                "PLAYWRIGHT_BASE_URL": "http://127.0.0.1:8766"
-            }
+                                    raise RuntimeError(f"Vinext stylesheet failed: {stylesheet}")
+            browser_environment = environment | {"PLAYWRIGHT_BASE_URL": "http://127.0.0.1:8766"}
             subprocess.run(
                 [npm, "run", "test:e2e"],
                 cwd=PROJECT_ROOT,

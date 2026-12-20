@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { publicApiBase } from "@/lib/api";
 import {
   type AdminMedia,
@@ -15,62 +15,101 @@ type ManagerProps = {
   onError: (message: string) => void;
 };
 
-export function MediaManager({ csrf, onError }: ManagerProps) {
-  const [file, setFile] = useState<File | null>(null);
-  const [altText, setAltText] = useState("");
+function useManagement(onError: ManagerProps["onError"]) {
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [message, setMessage] = useState("");
-  const [media, setMedia] = useState<AdminMedia[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [revision, setRevision] = useState(0);
 
-  const load = useCallback(async () => {
+  const finish = useCallback((error?: Error) => {
+    setLoading(false);
+    setFailed(Boolean(error));
+    if (error) onError(error.message);
+  }, [onError]);
+
+  const reload = () => {
+    onError("");
+    setFailed(false);
+    setLoading(true);
+    setRevision((value) => value + 1);
+  };
+
+  const run = async (task: () => Promise<string>) => {
+    setBusy(true);
+    onError("");
+    setMessage("");
     try {
-      setMedia(await adminRequest("/admin/media"));
+      setMessage(await task());
+      reload();
     } catch (caught) {
       onError((caught as Error).message);
+    } finally {
+      setBusy(false);
     }
-  }, [onError]);
+  };
+
+  const feedback = (
+    <div className="management-feedback" hidden={!busy && !loading && !message && !failed}>
+      <span role="status">{busy ? "正在提交…" : loading ? "正在加载列表…" : message}</span>
+      {failed ? <button className="button secondary" onClick={reload}>重新加载列表</button> : null}
+    </div>
+  );
+  return { pending: busy || loading, ready: !loading && !failed, run, finish, revision, feedback };
+}
+
+export function MediaManager({ csrf, onError }: ManagerProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [altText, setAltText] = useState("");
+  const [media, setMedia] = useState<AdminMedia[]>([]);
+
+  const { pending, ready, run, finish, revision, feedback } = useManagement(onError);
 
   useEffect(() => {
     let active = true;
     adminRequest<AdminMedia[]>("/admin/media")
       .then((items) => {
-        if (active) setMedia(items);
+        if (!active) return;
+        setMedia(items);
+        finish();
       })
       .catch((caught) => {
-        if (active) onError((caught as Error).message);
+        if (active) finish(caught);
       });
     return () => {
       active = false;
     };
-  }, [onError]);
+  }, [finish, revision]);
 
   const upload = async () => {
     if (!file) return;
     const body = new FormData();
     body.append("file", file);
     body.append("alt_text", altText);
-    try {
+    await run(async () => {
       const saved = await adminRequest<{ original_name: string }>(
         "/admin/media",
         { method: "POST", body },
         csrf,
       );
-      setMessage(`${saved.original_name} 上传成功。`);
+      if (fileRef.current) fileRef.current.value = "";
       setFile(null);
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      setAltText("");
+      return `${saved.original_name} 上传成功。`;
+    });
   };
 
   return (
-    <div className="admin-editor compact-editor">
+    <fieldset disabled={pending} className="management-fields admin-editor compact-editor">
+      {feedback}
       <h3>上传图片</h3>
       <p>支持 JPEG、PNG、WebP、AVIF；服务端会校验扩展名、MIME、文件头和尺寸。</p>
-      <label>图片<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label>
+      <label>图片<input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label>
       <label>替代文本<input value={altText} onChange={(event) => setAltText(event.target.value)} /></label>
       <button className="button primary" onClick={upload} disabled={!file}>上传</button>
-      {message ? <p>{message}</p> : null}
       <div className="media-grid">
+        {ready && !media.length ? <p>暂无图片。</p> : null}
         {media.map((item) => (
           <article key={item.id}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,16 +123,14 @@ export function MediaManager({ csrf, onError }: ManagerProps) {
             <button
               onClick={async () => {
                 if (!window.confirm(`删除“${item.original_name}”？`)) return;
-                try {
+                await run(async () => {
                   await adminRequest<void>(
                     `/admin/media/${item.id}`,
                     { method: "DELETE" },
                     csrf,
                   );
-                  await load();
-                } catch (caught) {
-                  onError((caught as Error).message);
-                }
+                  return "图片已删除。";
+                });
               }}
             >
               删除
@@ -101,7 +138,7 @@ export function MediaManager({ csrf, onError }: ManagerProps) {
           </article>
         ))}
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -113,18 +150,7 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
   const [categoryEditing, setCategoryEditing] = useState<string | null>(null);
   const [tagEditing, setTagEditing] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    try {
-      const [categoryItems, tagItems] = await Promise.all([
-        adminRequest<Taxonomy[]>("/categories"),
-        adminRequest<Taxonomy[]>("/tags"),
-      ]);
-      setCategories(categoryItems);
-      setTags(tagItems);
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
-  }, [onError]);
+  const { pending, ready, run, finish, revision, feedback } = useManagement(onError);
 
   useEffect(() => {
     let active = true;
@@ -137,17 +163,18 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
           setCategories(categoryItems);
           setTags(tagItems);
         }
+        if (active) finish();
       })
       .catch((caught) => {
-        if (active) onError((caught as Error).message);
+        if (active) finish(caught);
       });
     return () => {
       active = false;
     };
-  }, [onError]);
+  }, [finish, revision]);
 
   const saveCategory = async () => {
-    try {
+    await run(async () => {
       await adminRequest<Taxonomy>(
         categoryEditing ? `/admin/categories/${categoryEditing}` : "/admin/categories",
         { method: categoryEditing ? "PATCH" : "POST", body: JSON.stringify(category) },
@@ -155,14 +182,12 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
       );
       setCategory({ name: "", slug: "", description: "" });
       setCategoryEditing(null);
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      return "分类已保存。";
+    });
   };
 
   const saveTag = async () => {
-    try {
+    await run(async () => {
       await adminRequest<Taxonomy>(
         tagEditing ? `/admin/tags/${tagEditing}` : "/admin/tags",
         { method: tagEditing ? "PATCH" : "POST", body: JSON.stringify(tag) },
@@ -170,28 +195,25 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
       );
       setTag({ name: "", slug: "" });
       setTagEditing(null);
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      return "标签已保存。";
+    });
   };
 
   const remove = async (type: "categories" | "tags", item: Taxonomy) => {
     if (!window.confirm(`删除“${item.name}”？`)) return;
-    try {
+    await run(async () => {
       await adminRequest<void>(
         `/admin/${type}/${item.id}`,
         { method: "DELETE" },
         csrf,
       );
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      return "已删除。";
+    });
   };
 
   return (
-    <div className="management-grid">
+    <fieldset disabled={pending} className="management-fields management-grid">
+      {feedback}
       <section className="admin-editor">
         <h3>分类</h3>
         <label>名称<input value={category.name} onChange={(event) => setCategory({ ...category, name: event.target.value })} /></label>
@@ -202,6 +224,7 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
           {categoryEditing ? <button className="button secondary" onClick={() => { setCategoryEditing(null); setCategory({ name: "", slug: "", description: "" }); }}>取消</button> : null}
         </div>
         <div className="management-list">
+          {ready && !categories.length ? <p>暂无分类。</p> : null}
           {categories.map((item) => (
             <div key={item.id}>
               <span><b>{item.name}</b><small>{item.slug}</small></span>
@@ -222,6 +245,7 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
           {tagEditing ? <button className="button secondary" onClick={() => { setTagEditing(null); setTag({ name: "", slug: "" }); }}>取消</button> : null}
         </div>
         <div className="management-list">
+          {ready && !tags.length ? <p>暂无标签。</p> : null}
           {tags.map((item) => (
             <div key={item.id}>
               <span><b>{item.name}</b><small>{item.slug}</small></span>
@@ -233,7 +257,7 @@ export function TaxonomyManager({ csrf, onError }: ManagerProps) {
           ))}
         </div>
       </section>
-    </div>
+    </fieldset>
   );
 }
 
@@ -258,18 +282,7 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
     sort_order: 0,
   });
 
-  const load = useCallback(async () => {
-    try {
-      const [timelineResponse, linkItems] = await Promise.all([
-        adminRequest<TimelineItem[]>("/admin/timelines"),
-        adminRequest<SiteLink[]>("/admin/links"),
-      ]);
-      setTimeline(timelineResponse);
-      setLinks(linkItems);
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
-  }, [onError]);
+  const { pending, ready, run, finish, revision, feedback } = useManagement(onError);
 
   useEffect(() => {
     let active = true;
@@ -282,17 +295,18 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
           setTimeline(timelineResponse);
           setLinks(linkItems);
         }
+        if (active) finish();
       })
       .catch((caught) => {
-        if (active) onError((caught as Error).message);
+        if (active) finish(caught);
       });
     return () => {
       active = false;
     };
-  }, [onError]);
+  }, [finish, revision]);
 
   const saveEvent = async () => {
-    try {
+    await run(async () => {
       await adminRequest<TimelineItem>(
         eventEditing ? `/admin/timelines/${eventEditing}` : "/admin/timelines",
         { method: eventEditing ? "PATCH" : "POST", body: JSON.stringify(event) },
@@ -300,10 +314,8 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
       );
       setEvent({ event_date: "", title: "", description: "", event_type: "growth", is_public: true, sort_order: 0 });
       setEventEditing(null);
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      return "时间线事件已保存。";
+    });
   };
 
   const saveLink = async () => {
@@ -313,7 +325,7 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
       onError("友情链接必须使用完整的 HTTPS 地址。");
       return;
     }
-    try {
+    await run(async () => {
       await adminRequest<SiteLink>(
         linkEditing ? `/admin/links/${linkEditing}` : "/admin/links",
         {
@@ -327,10 +339,8 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
       );
       setLink({ name: "", url: "", description: "", status: "active", sort_order: 0 });
       setLinkEditing(null);
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      return "链接已保存。";
+    });
   };
 
   const remove = async (
@@ -339,20 +349,19 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
     title: string,
   ) => {
     if (!window.confirm(`删除“${title}”？`)) return;
-    try {
+    await run(async () => {
       await adminRequest<void>(
         `/admin/${type}/${id}`,
         { method: "DELETE" },
         csrf,
       );
-      await load();
-    } catch (caught) {
-      onError((caught as Error).message);
-    }
+      return "已删除。";
+    });
   };
 
   return (
-    <div className="management-grid">
+    <fieldset disabled={pending} className="management-fields management-grid">
+      {feedback}
       <section className="admin-editor">
         <h3>时间线</h3>
         <label>日期<input type="date" value={event.event_date} onChange={(change) => setEvent({ ...event, event_date: change.target.value })} /></label>
@@ -366,6 +375,7 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
           {eventEditing ? <button className="button secondary" onClick={() => { setEventEditing(null); setEvent({ event_date: "", title: "", description: "", event_type: "growth", is_public: true, sort_order: 0 }); }}>取消</button> : null}
         </div>
         <div className="management-list">
+          {ready && !timeline.length ? <p>暂无事件。</p> : null}
           {timeline.map((item) => (
             <div key={item.id}>
               <span><b>{item.title}</b><small>{item.event_date} · {item.is_public ? "公开" : "隐藏"}</small></span>
@@ -389,6 +399,7 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
           {linkEditing ? <button className="button secondary" onClick={() => { setLinkEditing(null); setLink({ name: "", url: "", description: "", status: "active", sort_order: 0 }); }}>取消</button> : null}
         </div>
         <div className="management-list">
+          {ready && !links.length ? <p>暂无链接。</p> : null}
           {links.map((item) => (
             <div key={item.id}>
               <span><b>{item.name}</b><small>{item.url}</small></span>
@@ -400,6 +411,6 @@ export function SiteManager({ csrf, onError }: ManagerProps) {
           ))}
         </div>
       </section>
-    </div>
+    </fieldset>
   );
 }

@@ -19,26 +19,19 @@ export function ZoomableImage({
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-      if (event.key === "Tab") {
-        event.preventDefault();
-        closeRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", close);
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     return () => {
+      dialog?.close();
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", close);
-      trigger?.focus();
+      trigger?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -51,6 +44,7 @@ export function ZoomableImage({
   return (
     <>
       <button
+        type="button"
         ref={triggerRef}
         className="zoomable-image"
         onClick={() => setOpen(true)}
@@ -77,19 +71,21 @@ export function ZoomableImage({
         </picture>
       </button>
       {open ? (
-        <div
+        <dialog
+          ref={dialogRef}
           className="image-lightbox"
-          role="dialog"
+          onCancel={() => setOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Tab") event.preventDefault(); }}
           aria-modal="true"
           aria-label={alt || "放大图片"}
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
         >
-          <button ref={closeRef} aria-label="关闭图片" onClick={() => setOpen(false)}>×</button>
+          <button type="button" aria-label="关闭图片" onClick={() => setOpen(false)}>×</button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} decoding="async" />
-        </div>
+        </dialog>
       ) : null}
     </>
   );

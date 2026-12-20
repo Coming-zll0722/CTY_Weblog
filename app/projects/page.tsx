@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArchivePagination, archivePage, archiveUrl } from "@/components/ArchivePagination";
 import { formatProjectPeriod, getProjects } from "@/lib/api";
 
 export async function generateMetadata({
@@ -7,11 +8,11 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ page?: string }>;
 }): Promise<Metadata> {
-  const page = Number((await searchParams).page ?? "1");
+  const page = archivePage((await searchParams).page);
   return {
     title: "工程项目",
     description: "嵌入式通信测试、工程工具与内容系统案例，包含问题、职责、关键判断与验证路径。",
-    alternates: { canonical: page > 1 ? `/projects?page=${page}` : "/projects" },
+    alternates: { canonical: archiveUrl("/projects", page) },
     robots: page > 1 ? { index: false, follow: true } : undefined,
   };
 }
@@ -22,8 +23,7 @@ export default async function ProjectsPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const requestedPage = Number((await searchParams).page ?? "1");
-  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const page = archivePage((await searchParams).page);
   const { data: projects, meta } = await getProjects(12, page);
   const totalPages = Math.max(1, Math.ceil(meta.total / meta.page_size));
   return (
@@ -54,7 +54,7 @@ export default async function ProjectsPage({
             ) : null}
           </article>
         ))}
-        {!projects.length ? (
+        {!projects.length && page === 1 ? (
           <div className="empty-state">
             <h2>还没有公开项目</h2>
             <p>项目完成保密检查后会出现在这里。你可以先从文章了解具体工程问题。</p>
@@ -62,13 +62,7 @@ export default async function ProjectsPage({
           </div>
         ) : null}
       </div>
-      {totalPages > 1 ? (
-        <nav className="archive-pagination" aria-label="项目分页">
-          {page > 1 ? <Link href={`/projects?page=${page - 1}`} rel="prev">上一页</Link> : <span />}
-          <span>第 {page} / {totalPages} 页</span>
-          {page < totalPages ? <Link href={`/projects?page=${page + 1}`} rel="next">下一页</Link> : <span />}
-        </nav>
-      ) : null}
+      <ArchivePagination base="/projects" page={page} totalPages={totalPages} label="项目分页" />
     </div>
   );
 }
